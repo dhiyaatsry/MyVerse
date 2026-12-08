@@ -1,0 +1,82 @@
+
+/* MYVERSE PROFILE DROPDOWN */
+
+.profile-dropdown {
+    position: fixed;
+    z-index: 99999;
+    width: 260px;
+    padding: 22px;
+    background: #F4EFE6;
+    border: 1px solid #D9CBB8;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(53, 43, 38, 0.18);
+    color: #49372F;
+    font-family: Arial, sans-serif;
+    display: none;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.profile-dropdown .dropdown-welcome {
+    margin: 0 0 5px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #49372F;
+}
+
+.profile-dropdown .dropdown-email {
+    margin: 0 0 18px;
+    font-size: 12px;
+    color: #75665A;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #49372F;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+    background: #E9DFD1;
+}
+
+.profile-dropdown .dropdown-divider {
+    height: 1px;
+    margin: 10px 0;
+    background: #D9CBB8;
+}
+
+.profile-dropdown .dropdown-logout {
+    color: #A35F5F;
+}
+
+@media (max-width: 480px) {
+    .profile-dropdown {
+        width: 230px;
+    }
+}
+.account-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}

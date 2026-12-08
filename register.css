@@ -1,0 +1,60 @@
+
+/* Register Page */
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#registerForm label {
+    text-align: left;
+    font-size: 13px;
+    color: #49372F;
+    margin-top: 5px;
+}
+
+#registerForm input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #D9CBB8;
+    border-radius: 8px;
+    background: #FAF7F2;
+    color: #49372F;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#registerForm input:focus {
+    border-color: #A77F80;
+}
+
+#registerButton {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #75665A;
+    color: #F4EFE6;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#registerButton:hover {
+    background: #A77F80;
+}
+
+#registerButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#registerMessage {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 5px 0;
+}

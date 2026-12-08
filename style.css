@@ -5092,21 +5092,6 @@ body.modal-open {
         transform: translateY(0);
     }
 }
-<<<<<<< HEAD
-.author-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-}
-
-.slide-counter{
-    font-size:12px;
-    color:#9b8a7e;
-    font-weight:600;
-    letter-spacing:.5px;
-    flex-shrink:0;
-=======
 .discover-channel-item {
     cursor: pointer;
 }
@@ -5114,5 +5099,4 @@ body.modal-open {
 .discover-channel-item:focus-visible {
     outline: 2px solid #a9aa91;
     outline-offset: 4px;
->>>>>>> 694c2dc (Update My Channels and Discover All pages)
 }

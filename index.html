@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MYVERSE Home</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile-dropdown.css">
 </head>
 
 <body>
@@ -105,7 +106,7 @@
                 </svg>
             </a>
 
-            <a href="profile.html" class="account-button" aria-label="My Profile">
+            <button type="button" class="account-button" aria-label="Account Menu">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -120,7 +121,7 @@
                     <circle cx="12" cy="12" r="3"/>
                     <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
                 </svg>
-            </a>
+            </button>
 
         </div>
 
@@ -429,8 +430,6 @@
         </div>   
         </section>
 
-                </section>
-        <!-- END MY LIST -->
 
 
         <!-- BOOKMARKS PAGE -->
@@ -549,14 +548,17 @@
         </div>
 
         <div class="footer-bottom">
-            <p>Â© 2026 MYVERSE. All rights reserved.</p>
+            <p>© 2026 MYVERSE. All rights reserved.</p>
             <span>A universe where every story finds its reader.</span>
         </div>
 
 
     </footer>
 
-    <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="profile-dropdown.js"></script>  
+<script src="script.js"></script>
 
 </body>
 </html>
