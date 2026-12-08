@@ -1,0 +1,288 @@
+/* =========================
+   MYVERSE SEARCH PAGE
+========================= */
+
+.search-page {
+    min-height: 75vh;
+    padding: 55px 8%;
+    background: #e9dfd1;
+    color: #49372f;
+}
+
+/* HEADING */
+
+.search-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.search-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #352b26;
+}
+
+.search-heading p {
+    font-size: 14px;
+    color: #806d60;
+    line-height: 1.6;
+}
+
+/* SEARCH SECTION */
+
+.search-section {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f4efe6;
+    border: 1px solid #cbbbad;
+    border-radius: 30px;
+    padding: 0 20px;
+    height: 55px;
+    transition: 0.2s;
+}
+
+.search-box:focus-within {
+    border-color: #a77f80;
+    box-shadow: 0 0 0 3px rgba(167, 127, 128, 0.12);
+}
+
+.search-icon {
+    font-size: 27px;
+    color: #a77f80;
+    margin-right: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #49372f;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.search-box input::placeholder {
+    color: #a99a8d;
+}
+
+.search-box button {
+    border: none;
+    background: transparent;
+    color: #806d60;
+    font-size: 23px;
+    cursor: pointer;
+    display: none;
+}
+
+/* SEARCH TABS */
+
+.search-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.search-tab {
+    padding: 9px 23px;
+    border: 1px solid #cbbbad;
+    border-radius: 25px;
+    background: transparent;
+    color: #49372f;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-tab:hover {
+    background: #f4efe6;
+}
+
+.search-tab.active {
+    background: #352b26;
+    color: #f4efe6;
+    border-color: #352b26;
+}
+
+/* RESULTS */
+
+.search-results-section {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    font-size: 20px;
+    color: #352b26;
+}
+
+.results-heading span {
+    font-size: 12px;
+    color: #806d60;
+}
+
+/* RESULT GRID */
+
+.search-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* RESULT CARD */
+
+.search-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #f4efe6;
+    border: 1px solid #ded2c5;
+    border-radius: 13px;
+    padding: 18px;
+    transition: 0.2s;
+}
+
+.search-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(53, 43, 38, 0.08);
+}
+
+.result-avatar {
+    width: 58px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #a77f80;
+    color: #f4efe6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.result-avatar.person {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #d5b9ae;
+    color: #49372f;
+}
+
+.result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a77f80;
+    font-weight: bold;
+}
+
+.result-info h3 {
+    font-size: 15px;
+    margin: 5px 0;
+    color: #352b26;
+}
+
+.result-info p {
+    font-size: 12px;
+    color: #806d60;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.result-meta {
+    margin-top: 7px;
+    font-size: 11px;
+    color: #a77f80;
+}
+
+/* NO RESULTS */
+
+.no-results {
+    text-align: center;
+    padding: 65px 15px;
+    color: #806d60;
+}
+
+.no-results span {
+    font-size: 35px;
+    color: #a77f80;
+}
+
+.no-results h3 {
+    margin: 12px 0 7px;
+    color: #49372f;
+}
+
+.no-results p {
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: #352b26;
+    color: #f4efe6;
+    text-align: center;
+    padding: 22px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .search-page {
+        padding: 35px 5%;
+    }
+
+    .search-heading h1 {
+        font-size: 25px;
+    }
+
+    .search-heading p {
+        font-size: 12px;
+    }
+
+    .search-results {
+        grid-template-columns: 1fr;
+    }
+
+    .search-tabs {
+        gap: 7px;
+    }
+
+    .search-tab {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .results-heading h2 {
+        font-size: 17px;
+    }
+
+    .search-card {
+        padding: 14px;
+    }
+}
