@@ -1,11 +1,15 @@
-// Ambil elemen dari HTML
-
 // AMBIL ELEMEN SIDEBAR
+console.log("MYVERSE SCRIPT AKTIF");
+
 const menuButton = document.querySelector(".menu-button");
 const closeButton = document.querySelector(".close-sidebar");
 const sidebar = document.querySelector(".sidebar");
 const overlay = document.querySelector(".sidebar-overlay");
 
+console.log("Sidebar ditemukan:", sidebar);
+console.log("Menu ditemukan:", document.querySelectorAll(".sidebar-link").length);
+console.log("Isi sidebar:", sidebar ? sidebar.innerHTML : "Sidebar tidak ditemukan");
+console.log("Link di sidebar:", sidebar ? sidebar.querySelectorAll("a").length : 0);
 // FUNGSI SIDEBAR
 function openSidebar() {
     if (sidebar) sidebar.classList.add("active");
@@ -86,7 +90,7 @@ featuredButtons.forEach(function(button) {
 // =====================================
 
 const sidebarLinks = document.querySelectorAll(".sidebar-link");
-
+console.log("Jumlah menu ditemukan:", sidebarLinks.length);
 const myversePages = {
     bookmarks: document.querySelector("#page-bookmarks"),
     liked: document.querySelector("#page-liked"),
@@ -2300,4 +2304,20 @@ document.addEventListener("click", function(event) {
     window.location.href =
         "story.html?id=" + encodeURIComponent(storyId);
 
+});
+// MODE SWITCHER
+document.querySelectorAll(".mode-option").forEach(button => {
+    button.addEventListener("click", () => {
+
+        const mode = button.dataset.mode;
+
+        if (mode === "reader") {
+            window.location.href = "index.html";
+        }
+
+        if (mode === "author") {
+            window.location.href = "author.html";
+        }
+
+    });
 });

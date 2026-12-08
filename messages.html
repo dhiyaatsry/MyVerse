@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | MYVERSE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="messages.css">
+
+    <script src="script.js" defer></script>
+    <script src="messages.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    
+<header class="site-header">
+
+    <!-- Left: Logo and Menu -->
+    <div class="header-left">
+
+        <button class="menu-button" aria-label="open menu">
+            ☰
+        </button>
+
+        <!-- MODE SWITCHER -->
+        <div class="mode-switcher">
+
+            <button class="mode-option active" data-mode="reader">
+                Reader Mode
+            </button>
+
+            <button class="mode-option" data-mode="author">
+                Author Mode
+            </button>
+
+        </div>
+
+        <a href="index.html" class="logo">MYVERSE</a>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>MYVERSE</h2>
+            <button class="close-sidebar">x</button>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="sidebar-label">YOUR LIBRARY</p>
+            <a href="#">Bookmarks</a>
+            <a href="#">Liked Stories</a>
+            <a href="#">Recently Read</a>
+
+            <hr>
+
+            <p class="sidebar-label">YOUR ACTIVITY</p>
+
+            <a href="notifications.html">Notifications</a>
+            <a href="messages.html" class="active">Messages</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Center: Navigation -->
+    <nav class="main-nav">
+
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="#" class="genre-toggle">Genres</a>
+        <a href="community.html">Community</a>
+
+    </nav>
+
+
+    <!-- Right: Actions -->
+    <div class="header-actions">
+
+        <!-- SEARCH -->
+        <a href="search.html" class="search-button" aria-label="Search">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+                <path d="M16.2 16.2L21 21"/>
+
+            </svg>
+        </a>
+
+
+        <!-- MESSAGES -->
+        <a href="messages.html" class="messages-button" aria-label="Messages">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+
+            </svg>
+        </a>
+
+
+        <!-- NOTIFICATIONS -->
+        <a href="notifications.html" class="notification-button" aria-label="Notifications">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M18 8a6 6 0 0 0-12 0
+                c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+
+                <path d="M10 21h4"/>
+
+            </svg>
+        </a>
+
+
+        <!-- PROFILE -->
+        <a href="profile.html" class="account-button" aria-label="My Profile">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+
+            </svg>
+        </a>
+
+    </div>
+
+</header>
+
+
+
+    <!-- MESSAGES PAGE -->
+    <main class="messages-page">
+
+        <div class="messages-title">
+            <div>
+                <p class="messages-eyebrow">YOUR CONNECTIONS</p>
+                <h1>Messages</h1>
+                <p>Share stories, thoughts, and little moments.</p>
+            </div>
+        </div>
+
+
+        <section class="messenger-container">
+
+            <!-- CHAT LIST -->
+            <aside class="chat-sidebar">
+
+                <div class="chat-sidebar-header">
+                    <h2>Chats</h2>
+                    <span>✧</span>
+                </div>
+
+                <div class="chat-search">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="chatSearch"
+                        placeholder="Search conversations..."
+                    >
+                </div>
+
+                <div class="chat-list" id="chatList"></div>
+
+            </aside>
+
+
+            <!-- CHAT WINDOW -->
+            <section class="chat-window" id="chatWindow">
+
+                <!-- EMPTY CHAT AREA -->
+                <div class="chat-empty" id="chatEmpty">
+                    <div class="empty-icon">✉</div>
+                    <h2>Select a conversation</h2>
+                    <p>Choose someone from your chats to start messaging.</p>
+                </div>
+
+
+                <!-- ACTIVE CHAT -->
+                <div class="active-chat" id="activeChat" hidden>
+
+                    
+<div class="chat-header">
+
+    <button
+        type="button"
+        class="back-to-chats"
+        id="backToChats"
+        aria-label="Back to chats"
+    >
+        ←
+    </button>
+
+    <div class="chat-user-info">
+        <div class="chat-avatar" id="chatAvatar"></div>
+
+        <div>
+            <h3 id="chatUsername"></h3>
+            <p>MYVERSE member</p>
+        </div>
+    </div>
+
+    <!-- CLOSE CHAT -->
+    <button
+        type="button"
+        class="close-chat-button"
+        id="closeChat"
+        aria-label="Close conversation"
+    >
+        ×
+    </button>
+
+</div>
+
+
+
+                    <!-- MESSAGES -->
+                    <div class="message-area" id="messageArea"></div>
+
+
+                    <!-- SHARE STORY PANEL -->
+                    <div class="share-panel" id="sharePanel" hidden>
+
+                        <div class="share-panel-header">
+                            <h3>Share an AU</h3>
+                            <button id="closeShare" type="button">×</button>
+                        </div>
+
+                        <p>Choose a story to share in this conversation.</p>
+
+                        <select id="storySelect">
+                            <option value="">Choose a story...</option>
+
+                            <option value="Midnight Memories|A story about memories, friendship, and unexpected feelings.|AUVERSE Author">
+                                Midnight Memories
+                            </option>
+
+                            <option value="The Last Summer|A summer story that changes everything.|Moonwriter">
+                                The Last Summer
+                            </option>
+
+                            <option value="Dear Stranger|Two strangers connected by anonymous letters.|AyuWrites">
+                                Dear Stranger
+                            </option>
+                        </select>
+
+                        <button id="sendStory" type="button">
+                            Share Story
+                        </button>
+
+                    </div>
+
+
+                    <!-- MESSAGE INPUT -->
+                    <form class="message-input-area" id="messageForm">
+
+                        <button
+                            type="button"
+                            class="share-button"
+                            id="openShare"
+                            title="Share an AU"
+                        >
+                            +
+                        </button>
+
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Write a message..."
+                            autocomplete="off"
+                        >
+
+                        <button type="submit" class="send-button">
+                            Send
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+    <footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-column">
+            <h3>COMMUNITY</h3>
+            <a href="#">Community</a>
+            <a href="#">For Authors</a>
+            <a href="#">Writing Guidelines</a>
+            <a href="#">Community Guidelines</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>ABOUT MYVERSE</h3>
+            <a href="#">About Us</a>
+            <a href="#">Our Vision</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>HELP & SUPPORT</h3>
+            <a href="#">Help Center</a>
+            <a href="#">FAQ</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+    </div>
+
+    
+    <div class="footer-social">
+        <h3>CONNECT WITH US</h3>
+    
+        <div class="social-links">
+
+            <a href="#">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="5"
+                            stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="4"
+                                stroke="currentColor" stroke-width="2"/>
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                    </svg>
+                </span>
+                Instagram
+            </a>
+
+            <a href="#">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8Z"
+                            fill="#E5C7C5"/>
+                        <path d="m9.5 8.5 6 3.5-6 3.5Z" fill="#352B26"/>
+                    </svg>
+                </span>
+                YouTube
+            </a>
+
+            <a href="#">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.2l7.3-8.5L1.7 2h6.5l4.5 6.9L18.9 2Z"
+                            fill="currentColor"/>
+                    </svg>
+                </span>
+                X (Twitter)
+            </a>
+
+            <a href="#">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8Z"
+                            fill="currentColor"/>
+                    </svg>
+                </span>
+                Facebook
+            </a>
+
+        </div>
+   </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 MYVERSE. All rights reserved.</p>
+        <span>A universe where every story finds its reader.</span>
+    </div>
+
+
+</footer>
+
+</body>
+</html>

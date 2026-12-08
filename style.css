@@ -214,7 +214,7 @@ body {
     color:#d9cbb8;
     text-decoration: none;
     font-size: 15px;
-    transition: color 0.2 ease;
+    transition: color 0.2s ease;
 }
 .sidebar-menu a:hover {
     color: #a9aa91;
@@ -233,7 +233,7 @@ body {
     opacity: 0;
     visibility: hidden;
     z-index: 999;
-    transition: opacity 0.3 ease;
+    transition: opacity 0.3s ease;
 }
 /* SIDEBAR OPEN STATE */
 

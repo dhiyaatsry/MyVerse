@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search | MYVERSE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="search.css">
+
+    <script src="script.js" defer></script>
+    <script src="search.js" defer></script>
+</head>
+
+    <body>
+
+<header class="site-header">
+
+    <!-- Left: Logo and Menu -->
+    <div class="header-left">
+        <button class="menu-button" aria-label="open menu">
+            ☰
+        </button>
+
+        <!-- MODE SWITCHER -->
+        <div class="mode-switcher">
+            <button class="mode-option active" data-mode="reader">
+                Reader Mode
+            </button>
+
+            <button class="mode-option" data-mode="author">
+                Author Mode
+            </button>
+        </div>
+
+        <a href="index.html" class="logo">MYVERSE</a>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>MYVERSE</h2>
+            <button class="close-sidebar">x</button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="sidebar-label">YOUR LIBRARY</p>
+            <a href="#">Bookmarks</a>
+            <a href="#">Liked Stories</a>
+            <a href="#">Recently Read</a>
+
+            <hr>
+
+            <p class="sidebar-label">YOUR ACTIVITY</p>
+            <a href="notifications.html">Notifications</a>
+            <a href="messages.html">Messages</a>
+        </nav>
+    </aside>
+
+    <!-- Center: Navigation -->
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="#" class="genre-toggle">Genres</a>
+        <a href="community.html">Community</a>
+    </nav>
+
+    <!-- Right: Actions -->
+    <div class="header-actions">
+
+        <a href="search.html" class="search-button" aria-label="Search">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+                <path d="M16.2 16.2L21 21"/>
+            </svg>
+        </a>
+
+        <a href="messages.html" class="messages-button" aria-label="Messages">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+            </svg>
+        </a>
+
+        <a href="notifications.html" class="notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0
+                c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+        </a>
+
+        <a href="profile.html" class="account-button" aria-label="My Profile">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+            </svg>
+        </a>
+
+    </div>
+</header>
+<main class="search-page">
+
+    <section class="search-heading">
+        <h1>Explore MYVERSE</h1>
+        <p>Find your next favorite story, discover authors, and meet new people.</p>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="mainSearch"
+                placeholder="Search stories, authors, or users..."
+                autocomplete="off"
+            >
+            <button type="button" id="clearSearch">×</button>
+        </div>
+
+        <!-- SEARCH FILTER -->
+        <div class="search-tabs">
+            <button class="search-tab active" data-filter="all">All</button>
+            <button class="search-tab" data-filter="stories">Stories</button>
+            <button class="search-tab" data-filter="authors">Authors</button>
+            <button class="search-tab" data-filter="users">Users</button>
+        </div>
+
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section class="search-results-section">
+
+        <div class="results-heading">
+            <h2 id="resultsTitle">Explore Stories & People</h2>
+            <span id="resultsCount"></span>
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+        <div id="noResults" class="no-results" hidden>
+            <span>✧</span>
+            <h3>No results found</h3>
+            <p>Try searching with another keyword.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="search.js" defer></script>
+    </body>
+</html>

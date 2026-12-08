@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — MYVERSE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+
+    <script src="script.js" defer></script>
+    <script src="profile.js" defer></script>
+</head>
+<body>
+
+
+<header class="site-header">
+
+    <!-- Left: Logo and Menu -->
+    <div class="header-left">
+        <button class="menu-button" aria-label="open menu">
+            ☰
+        </button>
+
+        <!-- MODE SWITCHER -->
+        <div class="mode-switcher">
+            <button class="mode-option active" data-mode="reader">
+                Reader Mode
+            </button>
+
+            <button class="mode-option" data-mode="author">
+                Author Mode
+            </button>
+        </div>
+
+        <a href="index.html" class="logo">MYVERSE</a>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>MYVERSE</h2>
+            <button class="close-sidebar">x</button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="sidebar-label">YOUR LIBRARY</p>
+
+            <a href="#" class="sidebar-link" data-page="bookmarks">
+                Bookmarks
+            </a>
+
+            <p class="sidebar-label">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link active">
+                My Profile
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="liked">
+                Liked Stories
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="recent">
+                Recently Read
+            </a>
+
+            <hr>
+
+            <p class="sidebar-label">YOUR ACTIVITY</p>
+
+            <a href="#" class="sidebar-link" data-page="notifications">
+                Notifications
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="messages">
+                Messages
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Center: Navigation -->
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="community.html">Community</a>
+    </nav>
+
+    <!-- Right: Actions -->
+    <div class="header-actions">
+
+        <a href="search.html" class="search-button" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+                <path d="M16.2 16.2L21 21"/>
+            </svg>
+        </button>
+
+        <a href="messages.html" class="messages-button" aria-label="Messages">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+            </svg>
+        </a>
+
+        <a href="notifications.html" class="notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0
+                c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+        </a>
+
+        <a href="profile.html" class="account-button" aria-label="My Profile">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+            </svg>
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="profile-container">
+
+    <section class="profile-card">
+        <div class="profile-cover"></div>
+
+        <div class="profile-main">
+            <img id="profileAvatar"
+                 class="profile-avatar"
+                 src="https://placehold.co/150x150?text=You"
+                 alt="Profile picture">
+
+            <div class="profile-information">
+                <h1 id="fullName">Your Full Name</h1>
+                <p id="username">@yourusername</p>
+                <p id="bio">Write something about yourself...</p>
+
+                <div class="profile-stats">
+                    <span><strong id="postCount">0</strong> Posts</span>
+                    <span><strong>0</strong> Followers</span>
+                    <span><strong>0</strong> Following</span>
+                </div>
+
+                <button id="editProfileBtn" class="edit-btn">
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section">
+        <h2>Your Story</h2>
+
+        <div class="story-list" id="storyList">
+            <label class="story-add">
+                <input type="file" id="storyInput"
+                       accept="image/*,video/*" hidden>
+                <span class="add-icon">+</span>
+                <small>Add Story</small>
+            </label>
+        </div>
+    </section>
+
+    
+
+    <!-- POSTS -->
+    <section class="posts-section">
+        <div class="posts-heading">
+            <h2>Your Posts</h2>
+            <span>YOUR UNIVERSE, YOUR STORIES</span>
+        </div>
+
+        <div class="post-grid" id="postGrid">
+            <p class="empty-post">You haven't posted anything yet.</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">×</button>
+
+        <h2>Edit Profile</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="editName" placeholder="Your full name">
+
+        <label>Username</label>
+        <input type="text" id="editUsername" placeholder="yourusername">
+
+        <label>Bio</label>
+        <textarea id="editBio" placeholder="Tell us about yourself"></textarea>
+
+        <label>Profile Picture</label>
+        <input type="file" id="editAvatar" accept="image/*">
+
+        <button id="saveProfileBtn" class="save-btn">
+            Save Changes
+        </button>
+    </div>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story-viewer" id="storyViewer">
+    <button id="closeStory" class="story-close">×</button>
+    <div id="storyContent"></div>
+</div>
+
+<footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>COMMUNITY</h3>
+                <a href="#">Community</a>
+                <a href="#">For Authors</a>
+                <a href="#">Writing Guidelines</a>
+                <a href="#">Community Guidelines</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>ABOUT MYVERSE</h3>
+                <a href="#">About Us</a>
+                <a href="#">Our Vision</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>HELP & SUPPORT</h3>
+                <a href="#">Help Center</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+
+        
+        <div class="footer-social">
+            <h3>CONNECT WITH US</h3>
+        
+            <div class="social-links">
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="5"
+                                stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="4"
+                                    stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    Instagram
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8Z"
+                                fill="#E5C7C5"/>
+                            <path d="m9.5 8.5 6 3.5-6 3.5Z" fill="#352B26"/>
+                        </svg>
+                    </span>
+                    YouTube
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.2l7.3-8.5L1.7 2h6.5l4.5 6.9L18.9 2Z"
+                                fill="currentColor"/>
+                        </svg>
+                    </span>
+                    X (Twitter)
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8Z"
+                                fill="currentColor"/>
+                        </svg>
+                    </span>
+                    Facebook
+                </a>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MYVERSE. All rights reserved.</p>
+            <span>A universe where every story finds its reader.</span>
+        </div>
+
+
+    </footer>
+
+</body>
+</html>
