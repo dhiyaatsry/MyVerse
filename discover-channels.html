@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYVERSE — Discover Channels</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="discover-channels.css">
+</head>
+
+<body class="discover-channels-body">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="header-left">
+            <button class="menu-button" id="menuButton" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="mode-switcher">
+                <button class="mode-option active">Reader Mode</button>
+                <button class="mode-option">Author Mode</button>
+            </div>
+
+            <a href="index.html" class="logo">MYVERSE</a>
+        </div>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">MYVERSE</span>
+                <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+                    &times;
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="index.html">Home</a>
+                <a href="discover.html">Discover</a>
+                <a href="community.html" class="active">Community</a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="my-channels.html">My Channels</a>
+                <a href="#">Bookmarks</a>
+                <a href="#">Liked Stories</a>
+                <a href="#">Recently Read</a>
+            </nav>
+        </aside>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="community.html" class="active">Community</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#" class="header-icon" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="#" class="header-icon" aria-label="Messages">
+                <i class="fa-regular fa-envelope"></i>
+            </a>
+
+            <a href="#" class="header-icon" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </a>
+
+            <a href="#" class="header-icon" aria-label="Account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="discover-all-page">
+
+        <section class="discover-all-hero">
+            <a href="community.html" class="back-to-community">
+                <span class="back-arrow">←</span>
+                <span>Back to Community</span>
+            </a>
+            <div class="discover-all-breadcrumb">
+                <a href="community.html">Community</a>
+                <span>/</span>
+                <span>Discover Channels</span>
+            </div>
+
+            <p class="discover-all-eyebrow">FIND YOUR COMMUNITY</p>
+
+            <h1>Discover Channels</h1>
+
+            <p class="discover-all-description">
+    Find new stories, connect with your favorite authors,
+    and become part of their little corner of MYVERSE.
+</p>
+
+<p class="discover-result-count hero-channel-count">
+    <span id="discoverChannelCount">0</span> channels waiting for you
+</p>
+        </section>
+
+
+        <!-- CHANNEL DIRECTORY -->
+        <section class="discover-directory">
+
+            <!-- SEARCH & SORT -->
+            <div class="discover-toolbar">
+
+                <div class="discover-search-box">
+                    <span class="discover-search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="discoverSearch"
+                        placeholder="Search channels or authors..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <select id="discoverSort" class="discover-sort">
+                    <option value="default">Recommended</option>
+                    <option value="az">Name: A - Z</option>
+                    <option value="za">Name: Z - A</option>
+                    <option value="popular">Most Followers</option>
+                </select>
+
+            </div>
+
+
+            <!-- CHANNEL LIST -->
+            <div class="discover-all-grid" id="discoverAllGrid">
+
+                <!-- CHANNEL 1 -->
+                <article
+                    class="discover-all-card"
+                    data-channel-name="The Last September"
+                    data-author="Olivia Bennett"
+                    data-followers="1200"
+                    data-order="1"
+                >
+                    <a
+                        href="channel.html?channel=The%20Last%20September"
+                        class="discover-all-cover"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500&h=350&fit=crop"
+                            alt="The Last September"
+                        >
+                    </a>
+
+                    <div class="discover-all-card-content">
+                        <div class="discover-all-author">
+                            <span>CHANNEL BY</span>
+                            <strong>Olivia Bennett</strong>
+                        </div>
+
+                        <a
+                            href="channel.html?channel=The%20Last%20September"
+                            class="discover-all-title"
+                        >
+                            The Last September
+                        </a>
+
+                        <p class="discover-all-description-text">
+                            A story about memories, goodbyes, and the things
+                            we wish we could hold onto forever.
+                        </p>
+
+                        <div class="discover-all-card-footer">
+                            <span class="discover-all-followers">1.2K followers</span>
+
+                            <button
+                                class="discover-all-follow-btn"
+                                data-follow-channel="The Last September"
+                            >
+                                + Follow
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- CHANNEL 2 -->
+                <article
+                    class="discover-all-card"
+                    data-channel-name="Letters from Winter"
+                    data-author="Eleanor Rose"
+                    data-followers="856"
+                    data-order="2"
+                >
+                    <a
+                        href="channel.html?channel=Letters%20from%20Winter"
+                        class="discover-all-cover"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&h=350&fit=crop"
+                            alt="Letters from Winter"
+                        >
+                    </a>
+
+                    <div class="discover-all-card-content">
+                        <div class="discover-all-author">
+                            <span>CHANNEL BY</span>
+                            <strong>Eleanor Rose</strong>
+                        </div>
+
+                        <a
+                            href="channel.html?channel=Letters%20from%20Winter"
+                            class="discover-all-title"
+                        >
+                            Letters from Winter
+                        </a>
+
+                        <p class="discover-all-description-text">
+                            Little letters, quiet moments, and stories
+                            written for the colder days.
+                        </p>
+
+                        <div class="discover-all-card-footer">
+                            <span class="discover-all-followers">856 followers</span>
+
+                            <button
+                                class="discover-all-follow-btn"
+                                data-follow-channel="Letters from Winter"
+                            >
+                                + Follow
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- CHANNEL 3 -->
+                <article
+                    class="discover-all-card"
+                    data-channel-name="Midnight Library"
+                    data-author="Adrian Blake"
+                    data-followers="1200"
+                    data-order="3"
+                >
+                    <a
+                        href="channel.html?channel=Midnight%20Library"
+                        class="discover-all-cover"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500&h=350&fit=crop"
+                            alt="Midnight Library"
+                        >
+                    </a>
+
+                    <div class="discover-all-card-content">
+                        <div class="discover-all-author">
+                            <span>CHANNEL BY</span>
+                            <strong>Adrian Blake</strong>
+                        </div>
+
+                        <a
+                            href="channel.html?channel=Midnight%20Library"
+                            class="discover-all-title"
+                        >
+                            Midnight Library
+                        </a>
+
+                        <p class="discover-all-description-text">
+                            A world of secrets, forgotten stories,
+                            and midnight mysteries.
+                        </p>
+
+                        <div class="discover-all-card-footer">
+                            <span class="discover-all-followers">1.2K followers</span>
+
+                            <button
+                                class="discover-all-follow-btn"
+                                data-follow-channel="Midnight Library"
+                            >
+                                + Follow
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- CHANNEL 4 -->
+                <article
+                    class="discover-all-card"
+                    data-channel-name="Garden of Whispers"
+                    data-author="Amelia Rose"
+                    data-followers="856"
+                    data-order="4"
+                >
+                    <a
+                        href="channel.html?channel=Garden%20of%20Whispers"
+                        class="discover-all-cover"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&h=350&fit=crop"
+                            alt="Garden of Whispers"
+                        >
+                    </a>
+
+                    <div class="discover-all-card-content">
+                        <div class="discover-all-author">
+                            <span>CHANNEL BY</span>
+                            <strong>Amelia Rose</strong>
+                        </div>
+
+                        <a
+                            href="channel.html?channel=Garden%20of%20Whispers"
+                            class="discover-all-title"
+                        >
+                            Garden of Whispers
+                        </a>
+
+                        <p class="discover-all-description-text">
+                            Step into an enchanted world beyond imagination.
+                        </p>
+
+                        <div class="discover-all-card-footer">
+                            <span class="discover-all-followers">856 followers</span>
+
+                            <button
+                                class="discover-all-follow-btn"
+                                data-follow-channel="Garden of Whispers"
+                            >
+                                + Follow
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- CHANNEL 5 -->
+                <article
+                    class="discover-all-card"
+                    data-channel-name="The Hidden Garden"
+                    data-author="Clara Evelyn"
+                    data-followers="642"
+                    data-order="5"
+                >
+                    <a
+                        href="channel.html?channel=The%20Hidden%20Garden"
+                        class="discover-all-cover"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1511497584788-876760111969?w=500&h=350&fit=crop"
+                            alt="The Hidden Garden"
+                        >
+                    </a>
+
+                    <div class="discover-all-card-content">
+                        <div class="discover-all-author">
+                            <span>CHANNEL BY</span>
+                            <strong>Clara Evelyn</strong>
+                        </div>
+
+                        <a
+                            href="channel.html?channel=The%20Hidden%20Garden"
+                            class="discover-all-title"
+                        >
+                            The Hidden Garden
+                        </a>
+
+                        <p class="discover-all-description-text">
+                            Every secret has a place where it begins.
+                        </p>
+
+                        <div class="discover-all-card-footer">
+                            <span class="discover-all-followers">642 followers</span>
+
+                            <button
+                                class="discover-all-follow-btn"
+                                data-follow-channel="The Hidden Garden"
+                            >
+                                + Follow
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div class="discover-all-empty" id="discoverAllEmpty" hidden>
+                <div class="discover-empty-icon">♡</div>
+                <h3>No channels found</h3>
+                <p>
+                    Try another keyword, or check back later for more channels.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">MYVERSE</a>
+                <p>
+                    A little universe for stories, writers,
+                    and the people who love them.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>COMMUNITY</h4>
+                <a href="community.html">Community</a>
+                <a href="my-channels.html">My Channels</a>
+                <a href="discover-channels.html">Discover Channels</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>ABOUT MYVERSE</h4>
+                <a href="#">About Us</a>
+                <a href="#">Our Vision</a>
+                <a href="#">Guidelines</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>HELP & SUPPORT</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MYVERSE. All rights reserved.</p>
+            <p>Where every story finds its universe.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script src="discover-channels.js"></script>
+    <script src="community.js"></script>
+</body>
+</html>

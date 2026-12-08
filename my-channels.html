@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYVERSE — My Channels</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="my-channels.css">
+</head>
+
+<body class="my-channels-body">
+
+    <!-- =========================
+         HEADER — SAME AS COMMUNITY
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="header-left">
+
+            <button class="menu-button" aria-label="open menu">
+                ☰
+            </button>
+
+            <div class="mode-switcher">
+                <button class="mode-option active" data-mode="reader">
+                    Reader Mode
+                </button>
+
+                <button class="mode-option" data-mode="author">
+                    Author Mode
+                </button>
+            </div>
+
+            <a href="index.html" class="logo">MYVERSE</a>
+
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar-overlay"></div>
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>MYVERSE</h2>
+                <button class="close-sidebar">x</button>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="sidebar-label">YOUR LIBRARY</p>
+                <a href="#">Bookmarks</a>
+                <a href="#">Liked Stories</a>
+                <a href="#">Recently Read</a>
+
+                <hr>
+
+                <p class="sidebar-label">YOUR ACTIVITY</p>
+                <a href="#">Notifications</a>
+                <a href="#">Messages</a>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="community.html" class="active">Community</a>
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <button class="search-button" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10.8" cy="10.8" r="7.2"/>
+                    <path d="M16.2 16.2L21 21"/>
+                </svg>
+            </button>
+
+            <button class="messages-button" aria-label="Messages">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                    8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                    L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                    8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                    h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+                </svg>
+            </button>
+
+            <button class="notification-button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0
+                    c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+            </button>
+
+            <button class="account-button" aria-label="Account">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+                </svg>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MY CHANNELS CONTENT
+    ========================== -->
+
+    <main class="community-page my-channels-page">
+
+        <!-- PAGE INTRO -->
+
+        <section class="my-channels-hero">
+            <a href="community.html" class="back-to-community">
+                <span class="back-arrow">←</span>
+                <span>Back to Community</span>
+            </a>
+
+            <div class="my-channels-breadcrumb">
+                <a href="community.html">Community</a>
+                <span>›</span>
+                <span>My Channels</span>
+            </div>
+
+            <p class="community-eyebrow">YOUR COMMUNITY SPACE</p>
+
+            <h1>My Channels</h1>
+
+            <p>
+                All the communities you follow, gathered in one place.
+                Stay close to the stories and authors you love.
+            </p>
+
+            <div class="my-channels-hero-bottom">
+                <span class="my-channels-heart">♡</span>
+                <span>Your favorite stories, all in one place.</span>
+            </div>
+
+        </section>
+
+
+        <!-- CHANNEL SECTION -->
+
+        <section class="my-channels-section">
+
+            <div class="my-channels-heading">
+
+                <div>
+                    <p class="section-eyebrow">YOUR FOLLOWING LIST</p>
+                    <h2>Channels You're Following</h2>
+                    <p class="my-channels-subtitle">
+                        Keep up with every update from your favorite channels.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- CHANNEL TOOLBAR -->
+
+            <div class="my-channels-toolbar">
+
+                <div class="my-channels-count">
+                    <span id="myChannelsCount">0</span>
+                    <span>channels</span>
+                </div>
+
+                <div class="my-channels-controls">
+
+                    <div class="my-channels-search">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="10.8" cy="10.8" r="7.2"/>
+                            <path d="M16.2 16.2L21 21"/>
+                        </svg>
+
+                        <input
+                            type="search"
+                            id="myChannelsSearch"
+                            placeholder="Search your channels..."
+                            aria-label="Search your channels">
+                    </div>
+
+                    <select id="myChannelsSort" aria-label="Sort channels">
+                        <option value="recent">Recently followed</option>
+                        <option value="az">Name A–Z</option>
+                        <option value="za">Name Z–A</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHANNEL LIST -->
+
+            <div class="my-channels-list" id="myChannelsList">
+
+                <!-- JavaScript renders followed channels here -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="my-channels-empty" id="myChannelsEmpty" hidden>
+
+                <div class="my-channels-empty-icon">♡</div>
+
+                <h3>Your community is waiting.</h3>
+
+                <p>
+                    You haven't followed any channels yet.
+                    Discover a story, meet its author, and find your community.
+                </p>
+
+                <a href="discover-channels.html" class="my-channels-empty-button">
+                    Explore Channels
+                </a>
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+
+            <div class="my-channels-no-results" id="myChannelsNoResults" hidden>
+
+                <span>⌕</span>
+
+                <h3>No channels found</h3>
+
+                <p>
+                    We couldn't find a channel matching your search.
+                    Try another keyword.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER — SAME AS COMMUNITY
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>COMMUNITY</h3>
+                <a href="community.html">Community</a>
+                <a href="#">For Authors</a>
+                <a href="#">Writing Guidelines</a>
+                <a href="#">Community Guidelines</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>ABOUT MYVERSE</h3>
+                <a href="#">About Us</a>
+                <a href="#">Our Vision</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>HELP & SUPPORT</h3>
+                <a href="#">Help Center</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-social">
+
+            <h3>CONNECT WITH US</h3>
+
+            <div class="social-links">
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="5"
+                                stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="4"
+                                stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.5" cy="6.5" r="1.2"
+                                fill="currentColor"/>
+                        </svg>
+                    </span>
+                    Instagram
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8Z"
+                                fill="#E5C7C5"/>
+                            <path d="m9.5 8.5 6 3.5-6 3.5Z"
+                                fill="#352B26"/>
+                        </svg>
+                    </span>
+                    YouTube
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.2l7.3-8.5L1.7 2h6.5l4.5 6.9L18.9 2Z"
+                                fill="currentColor"/>
+                        </svg>
+                    </span>
+                    X (Twitter)
+                </a>
+
+                <a href="#">
+                    <span class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8Z"
+                                fill="currentColor"/>
+                        </svg>
+                    </span>
+                    Facebook
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 MYVERSE. All rights reserved.</p>
+            <span>A universe where every story finds its reader.</span>
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         UNFOLLOW CONFIRMATION MODAL
+    ========================== -->
+
+    <div class="myverse-confirm-overlay" id="unfollowModal">
+
+        <div class="myverse-confirm-modal">
+
+            <button
+                type="button"
+                class="modal-close-btn"
+                id="unfollowModalClose"
+                aria-label="Close">
+                &times;
+            </button>
+
+            <div class="modal-icon">♡</div>
+
+            <h3 class="modal-title">Leave this Channel?</h3>
+
+            <p class="modal-message" id="unfollowModalMessage">
+                Are you sure you want to unfollow this channel?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="modal-cancel-btn"
+                    id="unfollowCancel">
+                    Keep Following
+                </button>
+
+                <button
+                    type="button"
+                    class="modal-confirm-btn danger-btn"
+                    id="unfollowConfirm">
+                    Unfollow
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+    <script src="my-channels.js"></script>
+
+</body>
+</html>

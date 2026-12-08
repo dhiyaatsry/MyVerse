@@ -160,7 +160,7 @@ if (channelMenuBtn && channelDropdown) {
 if (document.body.classList.contains("channel-detail-body")) {
         // GET CHANNEL NAME FROM URL
     const urlParams = new URLSearchParams(window.location.search);
-    const currentChannelName = urlParams.get("channel");
+    const currentChannelName = urlParams.get("channel") || "The Last September";
     const channelInfoLink = document.getElementById("channelInfoLink");
 
 if (channelInfoLink) {
@@ -618,7 +618,7 @@ if (document.body.classList.contains("channel-detail-body")) {
 if (document.body.classList.contains("channel-info-body")) {
         // GET CHANNEL NAME FROM URL
     const urlParams = new URLSearchParams(window.location.search);
-    const currentChannelName = urlParams.get("channel");
+    const currentChannelName = urlParams.get("channel") || "The Last September";
     // BACK TO CHANNEL
     const backToChannelLink = document.getElementById("backToChannelLink");
 
@@ -629,14 +629,21 @@ if (document.body.classList.contains("channel-info-body")) {
     }
     if (currentChannelName) {
        const channelTitle = document.querySelector(
-    ".channel-profile-info h1"
+    ".channel-info-profile-details h1"
 );
 
         if (channelTitle) {
             channelTitle.textContent = currentChannelName;
         }
     }
+    // UPDATE FEATURED STORY TITLE
+const featuredTitle = document.getElementById(
+    "channelFeaturedTitle"
+);
 
+if (featuredTitle && currentChannelName) {
+    featuredTitle.textContent = currentChannelName;
+}
     // A. Placeholder links
     const comingSoonLinks = document.querySelectorAll("[data-coming-soon]");
 
@@ -2229,41 +2236,3 @@ if (channelFollowBtn) {
         }
     });
 }
-
-/* =================================
-   MYVERSE — STORY CARD NAVIGATION
-================================= */
-
-document.addEventListener("click", function(event) {
-
-    // Jangan pindah halaman saat tombol Save diklik
-    if (event.target.closest(".save-button")) return;
-
-    const storyCard = event.target.closest("[data-story-id]");
-
-    if (!storyCard) return;
-
-    const storyId = storyCard.dataset.storyId;
-
-    if (!storyId) return;
-
-    window.location.href =
-        "story.html?id=" + encodeURIComponent(storyId);
-
-});
-// MODE SWITCHER
-document.querySelectorAll(".mode-option").forEach(button => {
-    button.addEventListener("click", () => {
-
-        const mode = button.dataset.mode;
-
-        if (mode === "reader") {
-            window.location.href = "index.html";
-        }
-
-        if (mode === "author") {
-            window.location.href = "author.html";
-        }
-
-    });
-});

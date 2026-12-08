@@ -160,61 +160,12 @@
                     <p>Your favorite stories, all in one place.</p>
                 </div>
 
-                <a href="#" class="view-all">View All</a>
+                <a href="my-channels.html" class="view-all">
+                    View All
+                </a>
             </div>
 
             <div class="channel-list">
-
-                <!-- CHANNEL 1 -->
-                <!-- CHANNEL 1 -->
-                <a href="channel.html?channel=The%20Last%20September"
-                    class="channel-item"
-                    data-channel-name="The Last September">
-
-                    <div class="channel-avatar">
-                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=200&h=200&fit=crop" alt="The Last September">
-                    </div>
-
-                    <div class="channel-info">
-                        <div class="channel-title">
-                            <h3>The Last September</h3>
-                            <span class="channel-time">2h ago</span>
-                        </div>
-
-                        <p class="channel-author">A story by: Olivia Bennett</p>
-
-                        <p class="channel-preview">
-                            New announcement: Chapter 12 is finally here!
-                        </p>
-                    </div>
-
-                    <span class="channel-unread"></span>
-
-                </a>
-                <!-- CHANNEL 2 -->
-                <a href="channel.html?channel=Letters%20from%20Winter" class="channel-item"
-                    data-channel-name="Letters from Winter">
-
-                    <div class="channel-avatar">
-                        <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=200&h=200&fit=crop"
-                        alt="Letters from Winter">
-                    </div>
-
-                    <div class="channel-info">
-                        <div class="channel-title">
-                            <h3>Letters from Winter</h3>
-                            <span class="channel-time">Yesterday</span>
-                        </div>
-
-                        <p class="channel-author">A story by: Eleanor Rose</p>
-
-                        <p class="channel-preview">
-                            Author note: A little update for everyone...
-                        </p>
-                    </div>
-
-                </a>
-
             </div>
         </section>
           
@@ -227,13 +178,50 @@
                         <p>Find a space behind the stories you love.</p>
                     </div>
 
-                    <a href="#" class="view-all">Explore All</a>
+                    <a href="discover-channels.html" class="view-all">
+                        Explore All
+                    </a>
                 </div>
 
                 <div class="discover-channel-list">
 
+                    <!-- THE LAST SEPTEMBER -->
+                    <article class="discover-channel-item" role="link" tabindex="0">
+                        <div class="channel-avatar">
+                            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=200&h=200&fit=crop"
+                                alt="The Last September">
+                        </div>
+
+                        <div class="discover-channel-info">
+                            <h3 id="aboutChannelName">The Last September</h3>
+                            <p class="channel-author">A story by: Olivia Bennett</p>
+                            <p class="discover-description">New announcement: Chapter 12 is finally here!</p>
+                            <span class="channel-followers">1.2K followers</span>
+                        </div>
+
+                        <button class="channel-follow-btn">+ Follow</button>
+                    </article>
+
+                    <!-- LETTERS FROM WINTER -->
+                    <article class="discover-channel-item" role="link" tabindex="0">
+                        <div class="channel-avatar">
+                            <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=200&h=200&fit=crop"
+                                alt="Letters from Winter">
+                        </div>
+
+                        <div class="discover-channel-info">
+                            <h3>Letters from Winter</h3>
+                            <p class="channel-author">A story by: Eleanor Rose</p>
+                            <p class="discover-description">Author note: A little update for everyone...</p>
+                            <span class="channel-followers">856 followers</span>
+                        </div>
+
+                        <button class="channel-follow-btn">+ Follow</button>
+                    </article>
+
+
                     <!-- DISCOVER CHANNEL 1 -->
-                    <article class="discover-channel-item">
+                    <article class="discover-channel-item" role="link" tabindex="0">
 
                         <div class="channel-avatar">
                             <img
@@ -255,7 +243,7 @@
                     </article>
 
                     <!-- DISCOVER CHANNEL 2 -->
-                    <article class="discover-channel-item">
+                    <article class="discover-channel-item" role="link" tabindex="0">
 
                         <div class="channel-avatar">
                             <img
@@ -277,7 +265,7 @@
                     </article>
 
                     <!-- DISCOVER CHANNEL 3 -->
-                    <article class="discover-channel-item">
+                    <article class="discover-channel-item" role="link" tabindex="0">
 
                         <div class="channel-avatar">
                             <img
@@ -394,6 +382,6 @@
         </footer>
         
     <script src="script.js"></script>
-
+    <script src="community.js"></script>
 </body>
 </html>
