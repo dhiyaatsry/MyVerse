@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MYVERSE — Reader</title>
+<link rel="stylesheet" href="style.css">
 
 <style>
 * { box-sizing: border-box; }
@@ -34,7 +35,7 @@ body {
     font-size: 25px;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #49372f;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -67,11 +68,25 @@ body {
 .author-info { flex: 1; font-size: 13px; }
 .author-info small { display: block; color: #9b8a7e; margin-top: 3px; }
 
+.author-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.slide-counter {
+    font-size: 12px;
+    color: #9b8a7e;
+    font-weight: 600;
+    letter-spacing: .5px;
+    flex-shrink: 0;
+}
 .carousel {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
-    overflow: hidden;
+    overflow: visible;
     background: #eee5dc;
     touch-action: pan-y;
 }
@@ -261,17 +276,153 @@ body {
     .slide { padding: 23px; }
     .slide-text { font-size: 15px; }
 }
+
+
+/* PREVIOUS & NEXT BUTTON */
+.navigation {
+    position: absolute;
+    top: 50%;
+    left: -55px;
+    width: calc(100% + 110px);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.navigation button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #6b4b3e;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: .2s ease;
+}
+
+.navigation button:hover {
+background: #8b6655;
+transform: scale(1.08);
+}
+
+.navigation button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+#commentButton svg {
+    width: 21px;
+    height: 21px;
+    vertical-align: middle;
+}
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-    <a href="index.html" class="logo">MYVERSE</a>
-    <div class="top-icons">
-        <span>⌂</span>
-        <span>♡</span>
-        <span>✉</span>
+<header class="site-header">
+
+    <div class="header-left">
+        <button class="menu-button" aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="mode-switcher">
+            <button class="mode-option active" data-mode="reader">
+                Reader Mode
+            </button>
+            <button class="mode-option" data-mode="author">
+                Author Mode
+            </button>
+        </div>
+
+        <a href="index.html" class="logo">MYVERSE</a>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>MYVERSE</h2>
+            <button class="close-sidebar">x</button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="sidebar-label">YOUR LIBRARY</p>
+
+            <a href="#" class="sidebar-link" data-page="bookmarks">Bookmarks</a>
+            <a href="#" class="sidebar-link" data-page="liked">Liked Stories</a>
+            <a href="#" class="sidebar-link" data-page="recent">Recently Read</a>
+
+            <hr>
+
+            <p class="sidebar-label">YOUR ACTIVITY</p>
+
+            <a href="#" class="sidebar-link" data-page="notifications">Notifications</a>
+            <a href="#" class="sidebar-link" data-page="messages">Messages</a>
+        </nav>
+    </aside>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="community.html">Community</a>
+    </nav>
+
+    <div class="header-actions">
+
+        <button class="search-button" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+                <path d="M16.2 16.2L21 21"/>
+            </svg>
+        </button>
+
+        <button class="messages-button" aria-label="Messages">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+            </svg>
+        </button>
+
+        <button class="notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0
+                c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+        </button>
+
+        <button class="account-button" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+            </svg>
+        </button>
+
     </div>
 </header>
 
@@ -280,16 +431,27 @@ body {
     <div class="post-header">
         <div class="avatar" id="avatar">M</div>
         <div class="author-info">
-            <strong id="authorName">MYVERSE AUTHOR</strong>
-            <small id="storyName">Loading story...</small>
-        </div>
-        <span>•••</span>
+
+    <div class="author-top">
+        <strong id="authorName">MYVERSE AUTHOR</strong>
+
+        <span id="slideNumber" class="slide-counter">
+            1 / 1
+        </span>
     </div>
 
+    <small id="storyName">Loading story...</small>
+
+    </div>
+</div>
     <section class="carousel" id="carousel">
         <div class="slide" id="slideContent">
             Loading...
         </div>
+     <div class="navigation">
+        <button id="previousButton" aria-label="Previous slide">‹</button>
+        <button id="nextButton" aria-label="Next slide">›</button>
+    </div>
     </section>
 
     <div class="dots" id="dots"></div>
@@ -297,7 +459,20 @@ body {
     <div class="post-actions">
         <div class="action-left">
             <button class="action" id="likeButton">♡</button>
-            <button class="action" id="commentButton">♡</button>
+            <button class="action" id="commentButton" aria-label="Comment">
+    <svg viewBox="0 0 24 24" width="24" height="24"
+         fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+        8.5 8.5 0 0 1-7.6 4.7
+        8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+        A8.4 8.4 0 0 1 4 11.5
+        8.5 8.5 0 0 1 8.7 3.9
+        8.4 8.4 0 0 1 12.5 3h.5
+        a8.5 8.5 0 0 1 8 8.5z"/>
+    </svg>
+</button>
             <button class="action" id="shareButton">↗</button>
         </div>
         <button class="action" id="bookmarkButton">♧</button>
@@ -319,15 +494,12 @@ body {
         <button type="submit">Post</button>
     </form>
 
-    <div class="navigation">
-        <button id="previousButton" aria-label="Previous slide">‹</button>
-        <span class="muted" id="slideNumber">1 / 1</span>
-        <button id="nextButton" aria-label="Next slide">›</button>
-    </div>
+    
 
 </main>
 
 <script src="stories.js"></script>
+<script src="script.js"></script>
 
 <script>
 const params = new URLSearchParams(location.search);
@@ -616,7 +788,7 @@ if (!story || !episode) {
         touchStartX = event.changedTouches[0].screenX;
     }, { passive: true });
 
-    carousel.addEventListener("touchend", event 
+    carousel.addEventListener("touchend", event => {
         const difference = event.changedTouches[0].screenX - touchStartX;
         if (Math.abs(difference) < 45) return;
 

@@ -5065,7 +5065,6 @@ body.modal-open {
         padding: 9px 14px;
     }
 }
-
 .community-page .channel-follow-btn.is-following {
     background: #f4efe6;
     border-color: #a9aa91;
@@ -5092,4 +5091,18 @@ body.modal-open {
         opacity: 1;
         transform: translateY(0);
     }
+}
+.author-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+
+.slide-counter{
+    font-size:12px;
+    color:#9b8a7e;
+    font-weight:600;
+    letter-spacing:.5px;
+    flex-shrink:0;
 }
