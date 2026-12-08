@@ -63,28 +63,22 @@ const initialStories = [
      },
 
     
+
+
 {
     id: "the-garden-of-forgotten-things",
     title: "The Garden of Forgotten Things",
     author: "Elowen",
     cover: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600",
     category: "ONGOING",
-
     status: "Ongoing",
     rating: "16+",
 
-    synopsis: "Elara Voss never believed in forgotten places. Until a locked garden appeared behind the university library, holding memories that belonged to people who no longer remembered them. And among those forgotten things, she found something with her own name.",
+    synopsis: "Elara Voss discovers a mysterious garden behind her university library, where forgotten memories hold secrets about her past.",
 
-    genres: [
-        "Fantasy",
-        "Mystery",
-        "Dark Academia",
-        "Psychological"
-    ],
-
+    genres: ["Fantasy", "Mystery", "Dark Academia", "Psychological"],
     likes: 0,
     views: 0,
-
     seasons: [],
 
     episodes: [
@@ -94,8 +88,13 @@ const initialStories = [
             date: "06 Dec 2026",
             thumbnail: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600",
 
-            content: `
-THE GARDEN OF FORGOTTEN THINGS
+            slides: [
+
+
+        {
+            type: "narrative",
+            content: `THE GARDEN OF FORGOTTEN THINGS
+
 Chapter 01 — The Door Behind the Library
 
 The first time Elara Voss saw the door, it was raining.
@@ -106,9 +105,12 @@ She had been looking for a book.
 
 A very specific book, actually.
 
-The university library had closed twenty minutes ago, but Elara was still standing between the shelves on the third floor, holding a flashlight in one hand and a list of references in the other.
+The university library had closed twenty minutes ago, but Elara was still standing between the shelves on the third floor, holding a flashlight in one hand and a list of references in the other.`
+        },
 
-"Please tell me you're not planning to sleep here."
+        {
+            type: "narrative",
+            content: `"Please tell me you're not planning to sleep here."
 
 Elara nearly dropped her flashlight.
 
@@ -118,23 +120,43 @@ A boy stood at the end of the aisle, leaning against a bookshelf. Black coat. Me
 
 Adrian Vale.
 
-Of course.
+Of course.`
+        },
 
-"Do you always appear out of nowhere?" she asked.
+        {
+            type: "chat",
+            platform: "Library Conversation",
+            messages: [
+                {
+                    sender: "Elara",
+                    text: "Do you always appear out of nowhere?"
+                },
+                {
+                    sender: "Adrian",
+                    text: "Only when someone is trespassing."
+                },
+                {
+                    sender: "Elara",
+                    text: "I'm studying."
+                },
+                {
+                    sender: "Adrian",
+                    text: "At eleven forty-seven at night?"
+                },
+                {
+                    sender: "Elara",
+                    text: "Some people have responsibilities."
+                },
+                {
+                    sender: "Adrian",
+                    text: "Some people have terrible sleeping schedules."
+                }
+            ]
+        },
 
-"Only when someone is trespassing."
-
-"I'm studying."
-
-"At eleven forty-seven at night?"
-
-"Some people have responsibilities."
-
-He smiled faintly.
-
-"Some people have terrible sleeping schedules."
-
-Elara rolled her eyes and returned to the shelf.
+        {
+            type: "narrative",
+            content: `Elara rolled her eyes and returned to the shelf.
 
 "Good night, Adrian."
 
@@ -176,21 +198,25 @@ Elara frowned.
 
 "Just don't."
 
-And before she could ask anything else, Adrian walked away.
+And before she could ask anything else, Adrian walked away.`
+        },
 
----
+        {
+            type: "pov",
+            character: "Elara Voss",
+            content: `11:58 PM
 
-11:58 PM
 ELARA'S NOTES
 
 - Find the missing reference book.
 - Finish the history assignment.
 - Buy coffee tomorrow.
-- Figure out why Adrian Vale is acting weird.
+- Figure out why Adrian Vale is acting weird.`
+        },
 
----
-
-The rain grew heavier.
+        {
+            type: "narrative",
+            content: `The rain grew heavier.
 
 Elara eventually gave up looking for the book and headed downstairs.
 
@@ -222,9 +248,12 @@ A tall wooden door covered in ivy.
 
 And beside it, a small brass plate.
 
-THE GARDEN OF FORGOTTEN THINGS.
+THE GARDEN OF FORGOTTEN THINGS.`
+        },
 
-Elara stared.
+        {
+            type: "narrative",
+            content: `Elara stared.
 
 "That's new."
 
@@ -262,26 +291,39 @@ It was her.
 
 A version of her that she couldn't remember.
 
-Then her phone vibrated.
+Then her phone vibrated.`
+        },
 
-UNKNOWN NUMBER
+        {
+            type: "chat",
+            platform: "Unknown Number",
+            messages: [
+                {
+                    sender: "Unknown",
+                    text: "You found the door."
+                },
+                {
+                    sender: "Elara",
+                    text: "Who is this?"
+                },
+                {
+                    sender: "Unknown",
+                    text: "Leave. Now."
+                },
+                {
+                    sender: "Elara",
+                    text: "How do you know where I am?"
+                },
+                {
+                    sender: "Unknown",
+                    text: "Because I'm standing behind you."
+                }
+            ]
+        },
 
-Unknown:
-You found the door.
-
-Elara:
-Who is this?
-
-Unknown:
-Leave. Now.
-
-Elara:
-How do you know where I am?
-
-Unknown:
-Because I'm standing behind you.
-
-Elara stopped breathing.
+        {
+            type: "narrative",
+            content: `Elara stopped breathing.
 
 Slowly, she turned around.
 
@@ -299,11 +341,12 @@ And at the very end of the path, someone was waiting.
 
 Someone who looked exactly like her.
 
-END OF CHAPTER 01.
-            `,
+END OF CHAPTER 01.`
+        }
 
-            link: "#"
-        },
+    ]
+},
+
 
         {
             id: "garden-ep2",
