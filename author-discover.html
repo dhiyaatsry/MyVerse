@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MYVERSE - Story Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="author.css">
+
+    <script src="script.js" defer></script>
+    <script src="author-discover.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+    <!-- Left: Logo and Menu -->
+    <div class="header-left">
+        <button class="menu-button" aria-label="open menu">
+            ☰
+        </button>
+
+        <!-- MODE SWITCHER -->
+        <div class="mode-switcher">
+
+            <button class="mode-option" data-mode="reader">
+                Reader Mode
+            </button>
+
+            <button class="mode-option active" data-mode="author">
+                Author Mode
+            </button>
+        </div>
+
+        <a href="index.html" class="logo">MYVERSE</a>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>MYVERSE</h2>
+            <button class="close-sidebar">x</button>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="sidebar-label">YOUR LIBRARY</p>
+
+            <a href="#" class="sidebar-link" data-page="bookmarks">
+                Bookmarks
+            </a>
+
+            <p class="sidebar-label">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link">
+                My Profile
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="liked">
+                Liked Stories
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="recent">
+                Recently Read
+            </a>
+
+            <hr>
+
+            <p class="sidebar-label">YOUR ACTIVITY</p>
+
+            <a href="#" class="sidebar-link" data-page="notifications">
+                Notifications
+            </a>
+
+            <a href="#" class="sidebar-link" data-page="messages">
+                Messages
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- Center: Navigation -->
+<nav class="main-nav">
+    <a href="author.html">Home</a>
+    <a href="author-discover.html" class="active">Discover</a>
+    <a href="author-community.html">Community</a>
+</nav>
+
+    <!-- Right: Actions -->
+    <div class="header-actions">
+
+        <a href="search.html" class="search-button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+                <path d="M16.2 16.2L21 21"/>
+            </svg>
+        </a>
+
+        <a href="messages.html" class="messages-button" aria-label="Messages">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+            </svg>
+        </a>
+
+        <a href="notifications.html" class="notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0
+                c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+        </a>
+
+        <a href="profile.html" class="account-button" aria-label="My Profile">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+            </svg>
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="author-dashboard analytics-page">
+
+    <!-- PAGE INTRO -->
+    <section class="analytics-welcome">
+        <div>
+            <p class="welcome-label">MYVERSE AUTHOR STUDIO</p>
+            <h1>Story Insights</h1>
+            <p>Discover how readers interact with your stories.</p>
+        </div>
+
+        <div class="analytics-period">
+            <span>Analytics Overview</span>
+            <span class="period-label">Your Performance</span>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    
+<!-- ANALYTICS OVERVIEW -->
+<section class="analytics-overview-section">
+
+    <div class="analytics-overview-heading">
+        <div>
+            <p class="section-label">PERFORMANCE SUMMARY</p>
+            <h2>Analytics Overview</h2>
+            <p>Track your stories' growth and engagement.</p>
+        </div>
+
+        <select id="analyticsPeriod">
+            <option value="7">Last 7 Days</option>
+            <option value="30">Last 30 Days</option>
+            <option value="365">Last 12 Months</option>
+        </select>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="analytics-overview">
+
+        <div class="overview-card">
+            <span class="overview-icon">◉</span>
+            <p>Total Reads</p>
+            <h2 id="analyticsViews">0</h2>
+            <small>Across all published stories</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">♡</span>
+            <p>Total Likes</p>
+            <h2 id="analyticsLikes">0</h2>
+            <small>Reader appreciation</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">▤</span>
+            <p>Total Comments</p>
+            <h2 id="analyticsComments">0</h2>
+            <small>Reader interactions</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">↗</span>
+            <p>Completion Rate</p>
+            <h2 id="analyticsCompletion">0%</h2>
+            <small>Average story completion</small>
+        </div>
+
+    </div>
+
+    <!-- READING GROWTH -->
+    <div class="analytics-line-card">
+
+        <div class="line-card-heading">
+            <div>
+                <h3>Reading Growth</h3>
+                <p>Daily reading activity across your stories</p>
+            </div>
+
+            <span class="chart-legend">
+                <i class="legend-dot reads-dot"></i>
+                Reads
+            </span>
+        </div>
+
+        <div class="line-chart-container">
+            <canvas id="readingGrowthChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- ENGAGEMENT GROWTH -->
+    <div class="analytics-line-card">
+
+        <div class="line-card-heading">
+            <div>
+                <h3>Engagement Growth</h3>
+                <p>Likes and comments from your readers</p>
+            </div>
+
+            <div class="chart-legend-group">
+                <span class="chart-legend">
+                    <i class="legend-dot likes-dot"></i>
+                    Likes
+                </span>
+
+                <span class="chart-legend">
+                    <i class="legend-dot comments-dot"></i>
+                    Comments
+                </span>
+            </div>
+        </div>
+
+        <div class="line-chart-container">
+            <canvas id="engagementGrowthChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <div class="overview-card">
+            <span class="overview-icon">◉</span>
+            <p>Total Reads</p>
+            <h2 id="analyticsViews">0</h2>
+            <small>Across all published stories</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">♡</span>
+            <p>Total Likes</p>
+            <h2 id="analyticsLikes">0</h2>
+            <small>Reader appreciation</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">▤</span>
+            <p>Total Comments</p>
+            <h2 id="analyticsComments">0</h2>
+            <small>Reader interactions</small>
+        </div>
+
+        <div class="overview-card">
+            <span class="overview-icon">↗</span>
+            <p>Completion Rate</p>
+            <h2 id="analyticsCompletion">0%</h2>
+            <small>Readers completing stories</small>
+        </div>
+
+    </section>
+
+    <!-- READING ACTIVITY -->
+    <section class="analytics-panel activity-panel">
+
+        <div class="analytics-heading">
+            <div>
+                <p class="section-label">READER ACTIVITY</p>
+                <h2>Reading Activity</h2>
+                <p>Track how readers visit your stories.</p>
+            </div>
+        </div>
+
+        <div class="activity-chart" id="readingActivityChart">
+            <div class="chart-empty">
+                Reading activity will appear here when reader data is connected.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- STORY PERFORMANCE -->
+    <section class="analytics-panel">
+
+        <div class="analytics-heading">
+            <div>
+                <p class="section-label">YOUR STORIES</p>
+                <h2>Story Performance</h2>
+                <p>Compare the performance of your published stories.</p>
+            </div>
+        </div>
+
+        <div id="storyPerformanceList" class="story-performance-list">
+            <div class="chart-empty">
+                No published stories yet.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CHAPTER INSIGHTS -->
+    <section class="analytics-panel chapter-panel">
+
+        <div class="analytics-heading">
+            <div>
+                <p class="section-label">CHAPTER ANALYSIS</p>
+                <h2>Chapter Insights</h2>
+                <p>Find out which chapters readers enjoy the most.</p>
+            </div>
+        </div>
+
+        <div class="chapter-filter">
+            <label for="analyticsStorySelect">Select Story</label>
+
+            <select id="analyticsStorySelect">
+                <option value="">Choose a published story</option>
+            </select>
+        </div>
+
+        <div id="chapterAnalyticsContent">
+
+            <div class="chart-empty">
+                Select a story to see its chapter statistics.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CHAPTER HIGHLIGHTS -->
+    <section class="chapter-highlights">
+
+        <div class="highlight-card most-loved">
+            <p class="section-label">MOST LOVED CHAPTER</p>
+            <span class="highlight-icon">♡</span>
+            <h3 id="mostLovedChapter">—</h3>
+            <p id="mostLovedDescription">
+                Your most appreciated chapter will appear here.
+            </p>
+        </div>
+
+        <div class="highlight-card least-loved">
+            <p class="section-label">NEEDS ATTENTION</p>
+            <span class="highlight-icon">✧</span>
+            <h3 id="leastLovedChapter">—</h3>
+            <p id="leastLovedDescription">
+                Your chapter insights will appear here.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- READER DROP OFF -->
+    <section class="analytics-panel">
+
+        <div class="analytics-heading">
+            <div>
+                <p class="section-label">READING RETENTION</p>
+                <h2>Reader Drop-off</h2>
+                <p>See where readers stop continuing your story.</p>
+            </div>
+        </div>
+
+        <div id="readerDropoff">
+            <div class="chart-empty">
+                Reader retention data will appear here when available.
+            </div>
+        </div>
+
+    </section>
+
+</main>
+<h1>TEST DISCOVER BERHASIL</h1>
+</body>
+</html>
