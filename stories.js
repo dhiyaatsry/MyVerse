@@ -5,43 +5,74 @@
 
 const initialStories = [
     {
-        id: "where-dreams-bloom",
-        title: "Where Dreams Bloom",
-        author: "Maeve",
-        cover: "https://images.unsplash.com/photo-1511497584788-876760111969?w=600",
-        category: "FEATURED STORY",
+    id: "where-dreams-bloom",
+    title: "Where Dreams Bloom",
+    author: "Maeve",
+    cover: "https://images.unsplash.com/photo-1511497584788-876760111969?w=600",
+    category: "FEATURED STORY",
 
-        synopsis:
-            "A story about dreams, friendship, love, and the unexpected moments that change our lives.",
+    synopsis:
+        "A story about dreams, friendship, love, and the unexpected moments that change our lives.",
 
-        genres: ["Romance", "Drama", "Slice of Life"],
+    genres: ["Romance", "Drama", "Slice of Life"],
 
-        likes: 120,
-        views: 2500,
+    likes: 120,
+    views: 2500,
 
-        seasons: [],
+    seasons: [],
 
-        episodes: [
-        {
-        title: "Prologue",
-        date: "29 Nov 2026",
-        thumbnail: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600",
-        link: "#"
-    },
+    episodes: [
     {
-        title: "Episode 1 — The Beginning",
-        date: "30 Nov 2026",
+        id: "dreams-ep1",
+        title: "Chapter 01 — The Beginning",
+        date: "08 Dec 2026",
         thumbnail: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600",
-        link: "#"
-    },
-    {
-        title: "Episode 2 — First Meeting",
-        date: "01 Dec 2026",
-        thumbnail: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600",
-        link: "#"
+
+        slides: [
+            {
+                type: "narrative",
+                content: `WHERE DREAMS BLOOM
+
+Chapter 01 — The Beginning
+
+Some people believe dreams only exist while sleeping.
+
+Maeve never believed that.
+
+She believed dreams could walk beside you, smile at you, and then disappear before you even realized they had changed your life.`
+            },
+
+            {
+                type: "chat",
+                platform: "Messages",
+                messages: [
+                    {
+                        sender: "Aiden",
+                        text: "You're late again."
+                    },
+                    {
+                        sender: "Maeve",
+                        text: "I'm literally two minutes away."
+                    },
+                    {
+                        sender: "Aiden",
+                        text: "That's what you said fifteen minutes ago."
+                    }
+                ]
+            },
+
+            {
+                type: "narrative",
+                content: `Maeve smiled at the screen before slipping her phone back into her pocket.
+
+Little did she know...
+
+Today would change everything.`
+            }
+        ]
     }
 ]
-    },
+},
 
     {
         id: "the-moon",
