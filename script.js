@@ -2349,3 +2349,25 @@ if (channelFollowBtn) {
         }
     });
 }
+
+/* =================================
+   MYVERSE — STORY CARD NAVIGATION
+================================= */
+
+document.addEventListener("click", function(event) {
+
+    // Jangan pindah halaman saat tombol Save diklik
+    if (event.target.closest(".save-button")) return;
+
+    const storyCard = event.target.closest("[data-story-id]");
+
+    if (!storyCard) return;
+
+    const storyId = storyCard.dataset.storyId;
+
+    if (!storyId) return;
+
+    window.location.href =
+        "story.html?id=" + encodeURIComponent(storyId);
+
+});

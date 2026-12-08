@@ -385,7 +385,10 @@
 
             const button = document.createElement("a");
 
-            button.href = episode.link;
+            button.href =
+                "read.html?story=" + encodeURIComponent(story.id) +
+                "&episode=" + encodeURIComponent(episode.id);
+
             button.className = "episode-read";
             button.textContent = "Read";
 

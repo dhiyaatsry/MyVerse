@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYVERSE — Reader</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #faf8f5;
+    color: #49372f;
+    font-family: Arial, sans-serif;
+}
+
+.topbar {
+    height: 62px;
+    background: white;
+    border-bottom: 1px solid #e8e2dc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(calc((100% - 650px)/2), 18px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #49372f;
+    text-decoration: none;
+}
+
+.top-icons { display: flex; gap: 20px; font-size: 22px; }
+
+.container {
+    width: min(470px, 100%);
+    margin: 25px auto;
+    background: white;
+    border: 1px solid #eee9e4;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d9c5b2;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.author-info { flex: 1; font-size: 13px; }
+.author-info small { display: block; color: #9b8a7e; margin-top: 3px; }
+
+.carousel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #eee5dc;
+    touch-action: pan-y;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f0e6db;
+}
+
+.slide.narrative { background: #f3ebe1; }
+.slide.pov { background: #e8ddd0; }
+.slide.chat { background: #e9e2d9; }
+.slide.social { background: #f4f1ec; }
+
+.slide-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #96745e;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+}
+
+.slide-text {
+    white-space: pre-wrap;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.85;
+    color: #49372f;
+}
+
+.chat-window { display: flex; flex-direction: column; gap: 12px; }
+.chat-title {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d6c8ba;
+}
+
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    gap: 4px;
+}
+
+.chat-message.right { align-self: flex-end; align-items: flex-end; }
+.chat-message.left { align-self: flex-start; }
+
+.chat-sender { font-size: 10px; color: #927866; }
+
+.chat-bubble {
+    padding: 11px 14px;
+    border-radius: 16px;
+    background: white;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.right .chat-bubble { background: #cbb29d; }
+
+.pov-box {
+    border-left: 3px solid #98755f;
+    padding: 18px;
+    background: rgba(255,255,255,.35);
+}
+
+.pov-name { font: bold 22px Georgia,serif; margin-bottom: 20px; }
+
+.social-box {
+    background: white;
+    border: 1px solid #e7e0d9;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.social-reply {
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d6ccc3;
+    border: 0;
+    padding: 0;
+}
+
+.dot.active { background: #896c58; width: 17px; border-radius: 5px; }
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 14px 12px;
+    font-size: 23px;
+}
+
+.action-left { display: flex; gap: 17px; }
+.action { border: 0; background: none; font-size: 23px; cursor: pointer; padding: 0; color: #49372f; }
+.action.liked { color: #d65d5d; }
+
+.post-caption, .comments { padding: 0 14px 13px; font-size: 13px; line-height: 1.6; }
+.muted { color: #a39489; font-size: 11px; }
+
+.comment {
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+.author-badge {
+    font-size: 9px;
+    color: #9b7256;
+    border: 1px solid #cbb29d;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin-left: 4px;
+}
+
+.reply {
+    margin: 7px 0 7px 18px;
+    padding-left: 9px;
+    border-left: 2px solid #d9c5b2;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #eee9e4;
+    padding: 12px;
+}
+
+.comment-form input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.comment-form button {
+    border: 0;
+    background: none;
+    color: #98745e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.navigation button {
+    background: #80634f;
+    color: white;
+    border: 0;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.navigation button:disabled { opacity: .35; cursor: default; }
+
+@media(max-width:500px) {
+    .container { margin: 0 auto; border-left: 0; border-right: 0; }
+    .slide { padding: 23px; }
+    .slide-text { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="logo">MYVERSE</a>
+    <div class="top-icons">
+        <span>⌂</span>
+        <span>♡</span>
+        <span>✉</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="post-header">
+        <div class="avatar" id="avatar">M</div>
+        <div class="author-info">
+            <strong id="authorName">MYVERSE AUTHOR</strong>
+            <small id="storyName">Loading story...</small>
+        </div>
+        <span>•••</span>
+    </div>
+
+    <section class="carousel" id="carousel">
+        <div class="slide" id="slideContent">
+            Loading...
+        </div>
+    </section>
+
+    <div class="dots" id="dots"></div>
+
+    <div class="post-actions">
+        <div class="action-left">
+            <button class="action" id="likeButton">♡</button>
+            <button class="action" id="commentButton">♡</button>
+            <button class="action" id="shareButton">↗</button>
+        </div>
+        <button class="action" id="bookmarkButton">♧</button>
+    </div>
+
+    <div class="post-caption">
+        <strong id="likeCount">0 likes</strong>
+        <p><strong id="captionAuthor">author</strong> <span id="captionTitle">Episode</span></p>
+        <span class="muted" id="dateLabel"></span>
+    </div>
+
+    <section class="comments" id="commentsSection">
+        <strong>Comments</strong>
+        <div id="commentList"></div>
+    </section>
+
+    <form class="comment-form" id="commentForm">
+        <input id="commentInput" placeholder="Add a comment..." maxlength="500">
+        <button type="submit">Post</button>
+    </form>
+
+    <div class="navigation">
+        <button id="previousButton" aria-label="Previous slide">‹</button>
+        <span class="muted" id="slideNumber">1 / 1</span>
+        <button id="nextButton" aria-label="Next slide">›</button>
+    </div>
+
+</main>
+
+<script src="stories.js"></script>
+
+<script>
+const params = new URLSearchParams(location.search);
+const storyId = params.get("story");
+const episodeId = params.get("episode");
+
+const slideContent = document.getElementById("slideContent");
+const carousel = document.getElementById("carousel");
+
+let currentSlide = 0;
+let slides = [];
+let comments = [];
+let likeCount = 0;
+let liked = false;
+let bookmarked = false;
+
+const stories = typeof getMYVERSEStories === "function"
+    ? getMYVERSEStories()
+    : [];
+
+const story = stories.find(item => item.id === storyId);
+const episode = story?.episodes?.find(item => item.id === episodeId);
+
+function showError(message) {
+    slideContent.textContent = message;
+}
+
+if (!story || !episode) {
+    showError("Story or episode not found. Please check the URL.");
+} else {
+    document.getElementById("authorName").textContent = story.author || "MYVERSE AUTHOR";
+    document.getElementById("avatar").textContent = (story.author || "M")[0].toUpperCase();
+    document.getElementById("storyName").textContent = story.title;
+    document.getElementById("captionAuthor").textContent = story.author || "Author";
+    document.getElementById("captionTitle").textContent = episode.title;
+    document.getElementById("dateLabel").textContent = episode.date || "";
+    document.title = story.title + " — MYVERSE";
+
+    slides = Array.isArray(episode.slides)
+        ? episode.slides
+        : typeof episode.content === "string"
+            ? episode.content.split(/\n\s*\n/).filter(Boolean).map(content => ({
+                type: "narrative",
+                content: content.trim()
+            }))
+            : [];
+
+    likeCount = Number(episode.likes || 0);
+
+    const storageKey = "MYVERSEComments_" + story.id + "_" + episode.id;
+    comments = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+    renderSlide();
+    renderComments();
+    updateLikes();
+
+    function renderSlide() {
+        const slide = slides[currentSlide];
+        slideContent.replaceChildren();
+        slideContent.className = "slide " + (slide.type || "narrative");
+
+        const label = document.createElement("div");
+        label.className = "slide-label";
+        label.textContent = slide.type || "narrative";
+        slideContent.appendChild(label);
+
+        if (slide.type === "chat") {
+            const chat = document.createElement("div");
+            chat.className = "chat-window";
+
+            const heading = document.createElement("div");
+            heading.className = "chat-title";
+            heading.textContent = slide.platform || "Messages";
+            chat.appendChild(heading);
+
+            const messages = slide.messages || [];
+            const firstSender = messages[0]?.sender;
+
+            messages.forEach(message => {
+                const row = document.createElement("div");
+                row.className = "chat-message " +
+                    (message.sender === firstSender ? "right" : "left");
+
+                const sender = document.createElement("div");
+                sender.className = "chat-sender";
+                sender.textContent = message.sender || "";
+
+                const bubble = document.createElement("div");
+                bubble.className = "chat-bubble";
+                bubble.textContent = message.text || "";
+
+                row.append(sender, bubble);
+                chat.appendChild(row);
+            });
+
+            slideContent.appendChild(chat);
+
+        } else if (slide.type === "pov") {
+            const box = document.createElement("div");
+            box.className = "pov-box";
+
+            const name = document.createElement("div");
+            name.className = "pov-name";
+            name.textContent = slide.character || "Character POV";
+
+            const content = document.createElement("div");
+            content.className = "slide-text";
+            content.textContent = slide.content || "";
+
+            box.append(name, content);
+            slideContent.appendChild(box);
+
+        } else if (["tweet", "social", "social-media"].includes(slide.type)) {
+            const box = document.createElement("div");
+            box.className = "social-box";
+
+            const name = document.createElement("strong");
+            name.textContent = slide.displayName || slide.username || "User";
+
+            const handle = document.createElement("p");
+            handle.className = "muted";
+            handle.textContent = slide.username || "";
+
+            const content = document.createElement("p");
+            content.className = "slide-text";
+            content.textContent = slide.content || "";
+
+            box.append(name, handle, content);
+
+            (slide.replies || []).forEach(reply => {
+                const item = document.createElement("div");
+                item.className = "social-reply";
+                item.textContent = (reply.username || "User") + ": " +
+                    (reply.content || reply.text || "");
+                box.appendChild(item);
+            });
+
+            slideContent.appendChild(box);
+
+        } else {
+            const content = document.createElement("div");
+            content.className = "slide-text";
+            content.textContent = slide.content || "";
+            slideContent.appendChild(content);
+        }
+
+        renderDots();
+        document.getElementById("slideNumber").textContent =
+            (currentSlide + 1) + " / " + slides.length;
+
+        document.getElementById("previousButton").disabled = currentSlide === 0;
+        document.getElementById("nextButton").disabled = currentSlide === slides.length - 1;
+    }
+
+    function renderDots() {
+        const dots = document.getElementById("dots");
+        dots.replaceChildren();
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement("button");
+            dot.className = "dot" + (index === currentSlide ? " active" : "");
+            dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+            dot.addEventListener("click", () => {
+                currentSlide = index;
+                renderSlide();
+            });
+            dots.appendChild(dot);
+        });
+    }
+
+    function renderComments() {
+        const list = document.getElementById("commentList");
+        list.replaceChildren();
+
+        comments.forEach((comment, index) => {
+            const item = document.createElement("div");
+            item.className = "comment";
+
+            const name = document.createElement("strong");
+            name.textContent = comment.author || "Reader";
+
+            const text = document.createElement("span");
+            text.textContent = " " + comment.text;
+
+            item.append(name, text);
+
+            if (comment.reply) {
+                const reply = document.createElement("div");
+                reply.className = "reply";
+                const author = document.createElement("strong");
+                author.textContent = comment.reply.author || story.author || "Author";
+                const replyText = document.createElement("span");
+                replyText.textContent = " " + comment.reply.text;
+                const badge = document.createElement("span");
+                badge.className = "author-badge";
+                badge.textContent = "AUTHOR";
+                reply.append(author, badge, document.createElement("br"), replyText);
+                item.appendChild(reply);
+            } else {
+                const replyButton = document.createElement("button");
+                replyButton.textContent = "Reply as author";
+                replyButton.style.cssText = "border:0;background:none;color:#98745e;font-size:11px;cursor:pointer;padding:5px 0;";
+                replyButton.addEventListener("click", () => {
+                    const answer = prompt("Write an author reply:");
+                    if (!answer?.trim()) return;
+                    comment.reply = { author: story.author || "Author", text: answer.trim() };
+                    saveComments();
+                    renderComments();
+                });
+                item.appendChild(replyButton);
+            }
+
+            list.appendChild(item);
+        });
+    }
+
+    function saveComments() {
+        localStorage.setItem(storageKey, JSON.stringify(comments));
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = document.getElementById("commentInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        comments.push({
+            author: "Reader",
+            text,
+            reply: null
+        });
+
+        saveComments();
+        input.value = "";
+        renderComments();
+    });
+
+    function updateLikes() {
+        document.getElementById("likeCount").textContent = likeCount + " likes";
+        document.getElementById("likeButton").textContent = liked ? "♥" : "♡";
+        document.getElementById("likeButton").classList.toggle("liked", liked);
+    }
+
+    document.getElementById("likeButton").addEventListener("click", () => {
+        liked = !liked;
+        likeCount = Math.max(0, likeCount + (liked ? 1 : -1));
+        updateLikes();
+    });
+
+    document.getElementById("bookmarkButton").addEventListener("click", event => {
+        bookmarked = !bookmarked;
+        event.currentTarget.textContent = bookmarked ? "▣" : "♧";
+    });
+
+    document.getElementById("commentButton").addEventListener("click", () => {
+        document.getElementById("commentInput").focus();
+        document.getElementById("commentsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("shareButton").addEventListener("click", async () => {
+        const url = location.href;
+        if (navigator.share) {
+            try { await navigator.share({ title: story.title, url }); } catch (error) {}
+        } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(url);
+            alert("Link copied!");
+        }
+    });
+
+    document.getElementById("previousButton").addEventListener("click", () => {
+        if (currentSlide > 0) {
+            currentSlide--;
+            renderSlide();
+        }
+    });
+
+    document.getElementById("nextButton").addEventListener("click", () => {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            renderSlide();
+        }
+    });
+
+    let touchStartX = 0;
+    carousel.addEventListener("touchstart", event => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", event 
+        const difference = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(difference) < 45) return;
+
+        if (difference < 0 && currentSlide < slides.length - 1) {
+            currentSlide++;
+            renderSlide();
+        } else if (difference > 0 && currentSlide > 0) {
+            currentSlide--;
+            renderSlide();
+        }
+    }, { passive: true });
+}
+</script>
+
+</body>
+</html>
