@@ -1,11 +1,15 @@
-// Ambil elemen dari HTML
-
 // AMBIL ELEMEN SIDEBAR
+console.log("MYVERSE SCRIPT AKTIF");
+
 const menuButton = document.querySelector(".menu-button");
 const closeButton = document.querySelector(".close-sidebar");
 const sidebar = document.querySelector(".sidebar");
 const overlay = document.querySelector(".sidebar-overlay");
 
+console.log("Sidebar ditemukan:", sidebar);
+console.log("Menu ditemukan:", document.querySelectorAll(".sidebar-link").length);
+console.log("Isi sidebar:", sidebar ? sidebar.innerHTML : "Sidebar tidak ditemukan");
+console.log("Link di sidebar:", sidebar ? sidebar.querySelectorAll("a").length : 0);
 // FUNGSI SIDEBAR
 function openSidebar() {
     if (sidebar) sidebar.classList.add("active");
@@ -86,7 +90,7 @@ featuredButtons.forEach(function(button) {
 // =====================================
 
 const sidebarLinks = document.querySelectorAll(".sidebar-link");
-
+console.log("Jumlah menu ditemukan:", sidebarLinks.length);
 const myversePages = {
     bookmarks: document.querySelector("#page-bookmarks"),
     liked: document.querySelector("#page-liked"),
@@ -138,63 +142,6 @@ console.log("Halaman ditemukan:", targetPage);
         closeSidebar();
     });
 });
-document.querySelector("#page-bookmarks")
-
-
-sidebarLinks.forEach(function(link) {
-    link.addEventListener("click", function(event) {
-        event.preventDefault();
-
-        const selectedPage = link.dataset.page;
-const targetPage = myversePages[selectedPage];
-
-console.log("Menu diklik:", selectedPage);
-console.log("Halaman ditemukan:", targetPage);
-
-        if (!targetPage) {
-            console.log("Halaman belum tersedia:", selectedPage);
-            return;
-        }
-
-        // Sembunyikan halaman MYVERSE
-        Object.values(myversePages).forEach(function(page) {
-            if (page) {
-                page.style.display = "none";
-            }
-        });
-
-        // Sembunyikan konten Home
-        document.querySelectorAll(
-            ".continue-reading, .because-you-read, .my-list"
-        ).forEach(function(section) {
-            section.style.display = "none";
-        });
-
-        // Tampilkan halaman pilihan
-        targetPage.style.display = "block";
-
-        // Tandai menu aktif
-        sidebarLinks.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
-
-        // Tutup sidebar
-        closeSidebar();
-    });
-});
-document.querySelector("#page-bookmarks")
-
-
-
-// =====================================
-// MYVERSE PAGE NAVIGATION
-// =====================================
-
-
-document.querySelector("#page-bookmarks")
-
 /* =================================
    CHANNEL DETAIL — TAB NAVIGATION
 ================================= */
