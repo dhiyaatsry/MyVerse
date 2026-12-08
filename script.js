@@ -141,21 +141,6 @@ console.log("Halaman ditemukan:", targetPage);
 document.querySelector("#page-bookmarks")
 
 
-
-// =====================================
-// MYVERSE PAGE NAVIGATION
-// =====================================
-
-const sidebarLinks = document.querySelectorAll(".sidebar-link");
-
-const myversePages = {
-    bookmarks: document.querySelector("#page-bookmarks"),
-    liked: document.querySelector("#page-liked"),
-    recent: document.querySelector("#page-recent"),
-    notifications: document.querySelector("#page-notifications"),
-    messages: document.querySelector("#page-messages")
-};
-
 sidebarLinks.forEach(function(link) {
     link.addEventListener("click", function(event) {
         event.preventDefault();
@@ -2374,7 +2359,6 @@ document.addEventListener("click", function(event) {
 // MODE SWITCHER
 document.querySelectorAll(".mode-option").forEach(button => {
     button.addEventListener("click", () => {
-
         const mode = button.dataset.mode;
 
         if (mode === "reader") {
@@ -2384,6 +2368,5 @@ document.querySelectorAll(".mode-option").forEach(button => {
         if (mode === "author") {
             window.location.href = "author.html";
         }
-
     });
 });

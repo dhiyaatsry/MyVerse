@@ -87,9 +87,9 @@
 
     <!-- Center: Navigation -->
     <nav class="main-nav">
-        <a href="index.html">Home</a>
-        <a href="discover.html">Discover</a>
-        <a href="community.html">Community</a>
+        <a href="author.html" class="active">Home</a>
+        <a href="author-discover.html">Discover</a>
+        <a href="author-community.html">Community</a>
     </nav>
 
     <!-- Right: Actions -->
@@ -141,6 +141,255 @@
     </div>
 
 </header>
+
+<main class="author-dashboard">
+
+    <!-- WELCOME -->
+    <section class="author-welcome">
+        <div>
+            <p class="welcome-label">MYVERSE AUTHOR STUDIO</p>
+            <h1>Welcome, Author!</h1>
+            <p>Every story begins with an idea. Let's bring yours to life.</p>
+        </div>
+
+        <button class="create-story-btn" id="openCreateForm">
+            + Create New Story
+        </button>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="author-stats">
+        <div class="stat-card">
+            <span class="stat-icon">📖</span>
+            <p>Total Stories</p>
+            <h2 id="totalStories">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">👀</span>
+            <p>Total Views</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">♡</span>
+            <p>Total Likes</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">💬</span>
+            <p>Total Comments</p>
+            <h2>0</h2>
+        </div>
+    </section>
+
+    <!-- CREATE STORY FORM -->
+    
+<!-- CREATE STORY -->
+<section class="create-story-section" id="createStorySection">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">CREATE SOMETHING NEW</p>
+            <h2>Create Your Story</h2>
+        </div>
+        <button class="close-form-btn" id="closeCreateForm">✕</button>
+    </div>
+
+    <!-- FORMAT PICKER -->
+    <div id="formatPicker">
+        <p class="editor-intro">Choose how you want to tell your story.</p>
+
+        <div class="format-options">
+
+            <button class="format-card" data-format="social">
+                <span class="format-icon">▧</span>
+                <h3>Social Media</h3>
+                <p>Share moments through photos and captions.</p>
+                <span class="format-select">Choose format →</span>
+            </button>
+
+            <button class="format-card" data-format="narrative">
+                <span class="format-icon">✎</span>
+                <h3>Narrative</h3>
+                <p>Write your story directly on a notebook-style page.</p>
+                <span class="format-select">Choose format →</span>
+            </button>
+
+            <button class="format-card" data-format="mixed">
+                <span class="format-icon">▤</span>
+                <h3>Mixed Story</h3>
+                <p>Combine photos and written story slides.</p>
+                <span class="format-select">Choose format →</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- SHARED STORY INFORMATION -->
+    <div class="story-editor" id="storyEditor" hidden>
+
+        <button type="button" class="back-format-btn" id="backToFormats">
+            ← Change format
+        </button>
+
+        <div class="editor-title">
+            <p class="section-label" id="selectedFormatLabel">STORY EDITOR</p>
+            <h2 id="selectedFormatTitle">Create your story</h2>
+        </div>
+
+        <div class="story-basic-info">
+            <label for="storyTitle">Story Title</label>
+            <input type="text" id="storyTitle"
+                placeholder="Give your story a title..." required>
+
+            <label for="storyDescription">Short Description</label>
+            <textarea id="storyDescription"
+                placeholder="Write a short description..." required></textarea>
+
+            <label for="storyGenre">Genre</label>
+            <select id="storyGenre" required>
+                <option value="">Choose a genre</option>
+                <option>Romance</option>
+                <option>Fantasy</option>
+                <option>Horror</option>
+                <option>Drama</option>
+                <option>Mystery</option>
+                <option>Action</option>
+                <option>Comedy</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <!-- SOCIAL MEDIA EDITOR -->
+        <div class="format-editor" id="socialEditor" hidden>
+            <div class="editor-divider"></div>
+
+            <h3>Social Media Post</h3>
+            <p class="editor-help">Upload one or more photos for your feed post.</p>
+
+            <label class="upload-area" for="socialPhotos">
+                <span>＋</span>
+                <strong>Upload Photos</strong>
+                <small>You can select multiple images</small>
+            </label>
+
+            <input type="file" id="socialPhotos"
+                accept="image/*" multiple hidden>
+
+            <div class="photo-preview-list" id="socialPhotoPreview"></div>
+
+            <label for="socialCaption">Caption</label>
+            <textarea id="socialCaption"
+                placeholder="Write a caption for your photos..."></textarea>
+        </div>
+
+        <!-- NARRATIVE EDITOR -->
+        <div class="format-editor" id="narrativeEditor" hidden>
+            <div class="editor-divider"></div>
+
+            <h3>Narrative Editor</h3>
+            <p class="editor-help">Choose your paper style and start writing.</p>
+
+            <label for="narrativeBackground">Paper Style</label>
+            <select id="narrativeBackground">
+                <option value="plain">Plain Paper</option>
+                <option value="dotted">Dotted Paper</option>
+                <option value="lined">Lined Paper</option>
+                <option value="grid">Grid Paper</option>
+            </select>
+
+            <label for="narrativeContent">Your Story</label>
+            <textarea id="narrativeContent"
+                class="narrative-writing-area plain"
+                placeholder="Once upon a time..."></textarea>
+        </div>
+
+        <!-- MIXED STORY EDITOR -->
+        <div class="format-editor" id="mixedEditor" hidden>
+            <div class="editor-divider"></div>
+
+            <h3>Mixed Story Editor</h3>
+            <p class="editor-help">
+                Add photo slides and narrative slides. Arrange them in any order.
+            </p>
+
+            <div class="mixed-add-buttons">
+                <button type="button" id="addMixedPhoto">＋ Add Photo Slide</button>
+                <button type="button" id="addMixedText">＋ Add Narrative Slide</button>
+            </div>
+
+            <input type="file" id="mixedPhotoInput"
+                accept="image/*" hidden>
+
+            <div class="mixed-slide-list" id="mixedSlideList">
+                <div class="mixed-empty">
+                    Your slides will appear here.
+                </div>
+            </div>
+        </div>
+
+        <!-- SAVE / PUBLISH -->
+        <div class="form-actions editor-actions">
+            <button type="button" class="save-draft-btn" id="saveDraftBtn">
+                Save as Draft
+            </button>
+
+            <button type="button" class="publish-btn" id="publishStoryBtn">
+                Publish Story
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- MY STORIES -->
+    <section class="my-stories-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-label">YOUR CREATIVE SPACE</p>
+                <h2>My Stories</h2>
+            </div>
+        </div>
+
+        <div class="story-tabs">
+            <button class="story-tab active" data-filter="all">All Stories</button>
+            <button class="story-tab" data-filter="published">Published</button>
+            <button class="story-tab" data-filter="draft">Drafts</button>
+        </div>
+
+        <div class="story-list" id="storyList">
+            <div class="empty-stories">
+                <span>✧</span>
+                <h3>Your story journey starts here</h3>
+                <p>You haven't created any stories yet.</p>
+                <button class="create-story-btn"
+                    id="emptyCreateBtn">Create Your First Story</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- READER ENGAGEMENT -->
+    <section class="reader-engagement">
+        <div class="section-heading">
+            <div>
+                <p class="section-label">CONNECT WITH YOUR READERS</p>
+                <h2>Reader Engagement</h2>
+            </div>
+        </div>
+
+        <div class="engagement-card">
+            <div class="engagement-icon">💬</div>
+            <div>
+                <h3>Comments & Feedback</h3>
+                <p>Reader comments on your stories will appear here.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
 
 
     <main class="author-page">
