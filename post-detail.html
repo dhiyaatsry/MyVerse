@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Details — MYVERSE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="post-detail.css">
+</head>
+
+<body class="post-detail-body">
+
+    <main class="post-detail-page">
+
+        <!-- TOP HEADER -->
+        <header class="post-detail-header">
+
+            <a href="javascript:history.back()" class="post-back-btn">
+                ← Back
+            </a>
+
+            <div class="post-detail-brand">
+                <span>MYVERSE</span>
+                <small>Post Details</small>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="post-detail-container">
+
+            <!-- CHANNEL INFORMATION -->
+            <div class="post-channel-info">
+                <span class="post-channel-label">
+                    STORY CHANNEL
+                </span>
+
+                <h1>The Last September</h1>
+
+                <p>Official channel by Olivia Bennett</p>
+            </div>
+
+
+            <!-- ORIGINAL POST -->
+            <section class="original-post-section">
+
+                <span class="post-section-label">
+                    ORIGINAL POST
+                </span>
+
+                <article class="original-post-card">
+
+                    <div class="original-post-author">
+
+                        <img
+                            id="detailAuthorAvatar"
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+                            alt="Olivia Bennett"
+                        >
+
+                        <div>
+                            <h3 id="detailAuthorName">Olivia Bennett</h3>
+                            <span id="detailPostTime">Author · 2 hours ago</span>
+                        </div>
+
+                    </div>
+
+                    <div class="original-post-content" id="detailPostContent">
+
+                        <p>
+                            Hello, everyone! 🤎 I've been working on
+                            something special for the next chapter.
+                            I can't wait for you all to discover
+                            what's coming next.
+                        </p>
+
+                        <p>
+                            Here's a little glimpse of the atmosphere
+                            I've been imagining for this part of the
+                            story. Any theories so far?
+                        </p>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+                            alt="Autumn landscape inspiration"
+                        >
+
+                    </div>
+
+                    <div class="original-post-actions">
+
+                        <button type="button" data-post-action="like" data-post-id="update-olivia">
+                            ♡ <span id="detailLikeCount">128</span> Likes
+                        </button>
+
+                        <button type="button" data-post-action="comment" data-post-id="update-olivia">
+                            💬 <span id="detailCommentCount">24</span> Replies
+                        </button>
+
+                        <button type="button" data-post-action="share" data-post-id="update-olivia">
+                            ↗ Share
+                        </button>
+
+                    </div>
+                </article>
+
+            </section>
+            
+                
+        <!-- COMMENTS SECTION -->
+        <section class="post-comments-section">
+
+            <div class="comments-heading">
+
+                <div>
+                    <span class="post-section-label">
+                        COMMUNITY CONVERSATION
+                    </span>
+
+                    <h2>Replies & Comments</h2>
+
+                    <p>Join the conversation with other readers.</p>
+                </div>
+
+                <select class="comments-sort" id="commentsSort">
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="popular">Most Liked</option>
+                </select>
+
+            </div>
+
+
+            <!-- COMMENT COMPOSER -->
+            <div class="comment-composer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150"
+                    alt="Your avatar"
+                >
+
+                <div class="comment-input-area">
+
+                    <textarea
+                        id="newCommentInput"
+                        placeholder="Share your thoughts..."
+                        maxlength="1000"
+                    ></textarea>
+
+                    <div class="comment-composer-footer">
+
+                        <span id="commentCharCount">0 / 1000</span>
+
+                        <button type="button" id="submitCommentBtn">
+                            Post Comment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMMENT LIST -->
+            <div class="post-comment-list" id="postCommentList">
+                <!-- Comments will be rendered by JavaScript -->
+            </div>
+
+        </section>
+        </div>
+
+        <!-- FOOTER -->
+         <footer class="post-detail-footer">
+            <span>Made for readers, by readers. ♡ MYVERSE</span>
+        </footer>
+
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

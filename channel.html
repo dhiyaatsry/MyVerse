@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,402 +5,442 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Last September — MYVERSE</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="channel-detail.css">
 </head>
 
-<body>
+<body class="channel-detail-body">
 
-    <!-- HEADER -->
-    <header class="site-header">
-       
-        <!-- Left: Logo and Menu -->
-         <div class="header-left">
-            <button class="menu-button" aria-label="open menu">
-                ☰
-            </button>
-
-             <!-- MODE SWITCHER -->
-            <div class="mode-switcher">
-
-                <button class="mode-option active" data-mode="reader">
-                    Reader Mode
-                </button>
-
-                <button class="mode-option" data-mode="author">
-                    Author Mode
-                </button>
-            </div>
-         
-            <a href="#" class="logo">MYVERSE</a>
-         </div>
-
-         <!-- SIDEBAR -->
-          <div class="sidebar-overlay"></div>   
-          
-          <aside class="sidebar">
-
-            <div class="sidebar-header">
-                <h2>MYVERSE</h2>
-                <button class="close-sidebar">x</button>
-            </div>
-
-            <nav class="sidebar-menu">
-                <p class="sidebar-label">YOUR LIBRARY</p>
-                <a href="#">Bookmarks</a>
-                <a href="#">Liked Stories</a>
-                <a href="#">Recently Read</a>
-                
-                <hr>
-                <p class="sidebar-label">YOUR ACTIVITY</p>
-
-                <a href="#">Notifications</a>
-                <a href="#">Messages</a>
-
-            </nav>
-          </aside>
-          
-         <!-- Center: Navigation -->
-            <nav class="main-nav">
-                <a href="index.html" >Home</a>
-                <a href="discover.html">Discover</a>
-                <a href="community.html" class="active">Community</a>
-            </nav>
-          <!-- Right: Actions -->
-           
-        <div class="header-actions">
-
-            <button class="search-button" aria-label="Search">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="10.8" cy="10.8" r="7.2"/>
-                    <path d="M16.2 16.2L21 21"/>
-                </svg>
-            </button>
-
-            <button class="messages-button" aria-label="Messages">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
-                    8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
-                    L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
-                    8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
-                    h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
-                </svg>
-            </button>
-
-            <button class="notification-button" aria-label="Notifications">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8a6 6 0 0 0-12 0
-                    c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                    <path d="M10 21h4"/>
-                </svg>
-            </button>
-
-            <button class="account-button" aria-label="Account">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
-                </svg>
-            </button>
-
-        </div>
-
-
-    </header>
-
-        
-    <!-- CHANNEL DETAIL PAGE -->
     <main class="channel-page">
+        
+<!-- WHATSAPP-STYLE CHANNEL HEADER -->
+        <header class="channel-profile-header">
 
-        <!-- CHANNEL HEADER -->
-        <section class="channel-banner">
+            <!-- TOP BAR -->
+            <div class="channel-topbar">
+                <a href="community.html" class="channel-back-btn">
+                    <span>←</span>
+                    <span>Community</span>
+                </a>
 
-            <a href="community.html" class="back-community">
-                ← Back to Community
-            </a>
-
-            <div class="channel-profile">
-
-                <div class="channel-cover">
-                    <img
-                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500&h=500&fit=crop"
-                        alt="The Last September cover">
-                </div>
-
-                <div class="channel-details">
-                    <p class="channel-eyebrow">STORY COMMUNITY</p>
-
-                    <h1>The Last September</h1>
-
-                    <p class="channel-author-name">
-                        A story by Olivia Bennett
-                    </p>
-
-                    <p class="channel-bio">
-                        A story of memories, autumn evenings,
-                        and everything left unsaid.
-                    </p>
-
-                    <div class="channel-stats">
-                        <span>1.2K followers</span>
-                        <span>·</span>
-                        <span>12 episodes</span>
-                    </div>
-
-                    <button class="channel-follow-btn">
-                        + Follow Channel
+                <div class="channel-menu-wrapper">
+                    <button class="channel-menu-btn" id="channelMenuBtn" aria-label="More options">
+                        ⋮
                     </button>
-                </div>
 
+                    <div class="channel-dropdown" id="channelDropdown">
+                        <button type="button" data-channel-action="search">
+                            Search in channel
+                        </button>
+
+                        <button type="button" data-channel-action="share">
+                            Share channel
+                        </button>
+
+                        <button type="button" data-channel-action="info">
+                            Channel information
+                        </button>
+
+                        <button type="button" data-channel-action="report">
+                            Report channel
+                        </button>
+                    </div>
+                </div>
             </div>
 
-        </section>
+            <!-- CHANNEL PROFILE -->
+            
+        <a href="channel-info.html" class="channel-profile channel-profile-link" id="channelInfoLink">
+
+            <div class="channel-profile-avatar">
+                <img
+                    src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=700"
+                    alt="The Last September"
+                >
+            </div>
+
+            <div class="channel-profile-info">
+                <span class="channel-label">MYVERSE STORY CHANNEL</span>
+
+                <h1>The Last September</h1>
+
+                <p class="channel-profile-author">
+                    A story by <strong>Olivia Bennett</strong>
+                </p>
+
+                <p class="channel-followers">
+                    1.2K followers · Mystery & Psychological
+                </p>
+            </div>
+
+        </a>
+
+            <!-- CHANNEL ACTIONS -->
+            <div class="channel-profile-actions">
+                <button class="channel-follow-btn" id="channelFollowBtn">
+                    + Follow Channel
+                </button>
+
+                <button class="channel-share-btn" id="channelShareBtn">
+                    ↗ Share
+                </button>
+            </div>
+
+            <!-- CHANNEL TABS -->
+            <nav class="channel-navigation">
+                <div class="channel-nav-left">
+
+                    <button class="channel-tab active" data-tab="updates">
+                        Updates
+                    </button>
+
+                    <button class="channel-tab" data-tab="discussion">
+                        Discussion
+                    </button>
+
+                    <button class="channel-tab" data-tab="about">
+                        About
+                    </button>
+
+                </div>
+            </nav>
+
+        </header>
 
 
-        <!-- CHANNEL NAVIGATION -->
-        <nav class="channel-navigation">
-            <a href="#updates" class="active">Updates</a>
-            <a href="#about">About</a>
-        </nav>
 
 
-        <!-- CHANNEL UPDATES -->
-        <section class="channel-updates" id="updates">
+        <!-- CHANNEL CONTENT -->
+        <div class="channel-content-layout">
+
+            <!-- MAIN FEED -->
+            
+<!-- MAIN FEED -->
+<div class="channel-main-content">
+
+    <!-- UPDATES TAB -->
+    <div class="channel-tab-content active" id="updates-panel">
+
+        <section class="channel-section">
 
             <div class="channel-section-heading">
                 <div>
-                    <p class="section-eyebrow">FROM THE AUTHOR</p>
-                    <h2>Latest Updates</h2>
+                    <span class="section-eyebrow">FROM THE AUTHOR</span>
+                    <h2>Channel Updates</h2>
                 </div>
+
+                <select class="channel-sort-btn" data-sort-target="updates">
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                </select>
             </div>
 
+            <article class="author-update" id="update-olivia"
+                data-created="2026-12-05T19:00:00+07:00">
 
-            <!-- UPDATE 1 -->
-            <article class="author-update">
+                <div class="update-header">
+                    <div class="update-author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Author avatar">
 
-                <div class="update-author">
-                    <div class="author-avatar">O</div>
-
-                    <div>
-                        <h3>Olivia Bennett</h3>
-                        <p>Author · 2 hours ago</p>
+                        <div>
+                            <h3>Olivia Bennett</h3>
+                            <span>Author · 2 hours ago</span>
+                        </div>
                     </div>
+
+                    <button class="update-more">•••</button>
                 </div>
 
                 <div class="update-content">
-                    <h2>Chapter 12 is finally here!</h2>
+                    <p>
+                        Hello, everyone! 🤎 I've been working on something
+                        special for the next chapter. I can't wait for you
+                        all to discover what's coming next.
+                    </p>
 
                     <p>
-                        I've been waiting to share this chapter
-                        with you. Things are about to get complicated...
-                        Are you ready for what's coming next?
+                        Here's a little glimpse of the atmosphere I've been
+                        imagining for this part of the story. Any theories
+                        so far?
                     </p>
 
                     <img
-                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&fit=crop"
-                        alt="Autumn landscape">
+                        class="update-image"
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+                        alt="Autumn landscape inspiration"
+                    >
                 </div>
 
-                <div class="update-interactions">
+                <div class="update-reactions">
+                    <button type="button" data-post-action="like"
+                     data-post-id="update-olivia">
+                        ♡ <span>128</span>
+                    </button>
 
-                    <div class="reaction-list">
-                        <button>🤎 Love</button>
-                        <button>😭 Crying</button>
-                        <button>👀 Curious</button>
-                        <button>🔥 Excited</button>
-                    </div>
+                    <button type="button" data-post-action="comment" data-post-id="update-olivia">
+                        💬 <span>24</span> Replies
+                    </button>
 
-                    <div class="update-action">
-                        <span>♡ 248 reactions</span>
-                        <a href="#replies-1">36 replies</a>
-                    </div>
-
+                    <button type="button" data-post-action="share" data-post-id="update-olivia">
+                        ↗ Share
+                    </button>
                 </div>
-
-                <div class="update-replies" id="replies-1">
-                    <p><strong>@rosiewrites</strong> SHE'S NOT COMING BACK, IS SHE??? 😭</p>
-                    <p><strong>@moonlitpages</strong> Olivia, please give us a hint!</p>
-                    <a href="#reply-1">View all replies</a>
+                <div class="update-reply">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150" alt="Reader avatar">
+                    <input type="text" placeholder="Write a reply...">
+                    <button>Post</button>
                 </div>
 
             </article>
 
 
-            <!-- UPDATE 2: POLL -->
-            <article class="author-update">
+            <!-- POLL -->
+            <article class="channel-poll"
+                data-created="2026-12-04T21:00:00+07:00">
 
-                <div class="update-author">
-                    <div class="author-avatar">O</div>
-
-                    <div>
-                        <h3>Olivia Bennett</h3>
-                        <p>Author · Yesterday</p>
-                    </div>
+                <div class="poll-header">
+                    <span class="poll-tag">COMMUNITY POLL</span>
+                    <span class="poll-time">1 day ago</span>
                 </div>
 
-                <div class="update-content">
-                    <span class="update-type">AUTHOR POLL</span>
+                <h3>Who do you think knows the truth?</h3>
 
-                    <h2>Help me choose the next cover!</h2>
-
-                    <p>
-                        Which atmosphere do you think fits
-                        Chapter 13 better?
-                    </p>
-                </div>
-
-                <div class="poll-options">
-
-                    <button class="poll-option">
-                        <span>Option A — Autumn Memories</span>
-                        <span>♡ Vote</span>
-                    </button>
-
-                    <button class="poll-option">
-                        <span>Option B — Winter's End</span>
-                        <span>♡ Vote</span>
-                    </button>
-
-                </div>
-
-                <p class="poll-caption">
-                    Voting closes in 2 days
+                <p class="poll-description">
+                    Let's see what everyone thinks before the next chapter drops.
                 </p>
 
-                <div class="update-action">
-                    <span>♡ 112 reactions</span>
-                    <span>18 replies</span>
+                <div class="poll-options">
+                    <button class="poll-option">
+                        <span>Elena</span>
+                        <span>42%</span>
+                    </button>
+
+                    <button class="poll-option">
+                        <span>Adrian</span>
+                        <span>31%</span>
+                    </button>
+
+                    <button class="poll-option">
+                        <span>Someone else</span>
+                        <span>27%</span>
+                    </button>
                 </div>
+
+                <span class="poll-total">248 votes · Poll ends in 2 days</span>
 
             </article>
 
         </section>
 
+    </div>
 
-        <!-- ABOUT CHANNEL -->
-        <section class="channel-about" id="about">
-            <p class="section-eyebrow">ABOUT THIS COMMUNITY</p>
-            <h2>Behind the Story</h2>
 
-            <p>
-                Welcome to The Last September's official
-                community. Stay close to Olivia's updates,
-                participate in polls, and share your thoughts
-                with other readers.
-            </p>
+    <!-- DISCUSSION TAB -->
+    <div class="channel-tab-content" id="discussion-panel">
+
+        <section class="channel-section">
+
+            <div class="channel-section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR SPACE</span>
+                    <h2>Reader Discussions</h2>
+                </div>
+
+                <select class="channel-sort-btn" data-sort-target="discussion">
+                    <option value="popular">Popular</option>
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                </select>
+            </div>
+
+            <div class="discussion-create">
+                <h3>Start a conversation</h3>
+                <textarea placeholder="Share your thoughts, theories, or questions..."></textarea>
+                <button>Post Discussion</button>
+            </div>
+
+
+            <article class="discussion-post" id="discussion-midnightreader"
+                data-created="2026-12-05T16:00:00+07:00"
+    data-likes="56">
+
+                <div class="discussion-user">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Reader avatar">
+
+                    <div>
+                        <h3>midnightreader</h3>
+                        <span>Reader · 5 hours ago</span>
+                    </div>
+                </div>
+
+                <div class="discussion-content">
+                    <p>
+                        Okay, but can we talk about the last paragraph of
+                        chapter 8??? I feel like there's something we're missing.
+                    </p>
+
+                    <span class="discussion-topic">#TheoryDiscussion</span>
+                </div>
+
+                <div class="discussion-actions">
+                    <button type="button" data-post-action="like"
+                    data-post-id="discussion-midnightreader">
+                        ♡ <span>56</span>
+                    </button>
+
+                    <button type="button" data-post-action="comment" data-post-id="discussion-midnightreader">
+                        💬 <span>18</span> Comments
+                    </button>
+
+                    <button type="button" data-post-action="share" data-post-id="discussion-midnightreader">
+                        ↗ Share
+                    </button>
+                </div>
+
+            </article>
+
+
+            <article class="discussion-post" id="discussion-softpages"
+                data-created="2026-12-04T12:00:00+07:00"
+                data-likes="89">
+
+                <div class="discussion-user">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150" alt="Reader avatar">
+
+                    <div>
+                        <h3>softpages</h3>
+                        <span>Reader · Yesterday</span>
+                    </div>
+                </div>
+
+                <div class="discussion-content">
+                    <p>
+                        I made a small timeline of the events from the
+                        previous chapters. Maybe it'll help us connect the clues!
+                    </p>
+
+                    <span class="discussion-topic">#StoryTimeline</span>
+                </div>
+
+                <div class="discussion-actions">
+                    <button type="button" data-post-action="like">
+                        ♡ <span>89</span>
+                    </button>
+
+                    <button type="button" data-post-action="comment">
+                        💬 <span>12</span> Comments
+                    </button>
+
+                    <button type="button" data-post-action="share">
+                        ↗ Share
+                    </button>
+                </div>
+            </article>
+
         </section>
 
-    </main>
+    </div>
 
-        <footer class="site-footer">
 
-            <div class="footer-content">
+    <!-- ABOUT TAB -->
+    <div class="channel-tab-content" id="about-panel">
 
-                <div class="footer-column">
-                    <h3>COMMUNITY</h3>
-                    <a href="#">Community</a>
-                    <a href="#">For Authors</a>
-                    <a href="#">Writing Guidelines</a>
-                    <a href="#">Community Guidelines</a>
+        <section class="channel-section">
+
+            <span class="section-eyebrow">GET TO KNOW THE STORY</span>
+            <h2 class="about-main-title">About This Channel</h2>
+
+            <article class="channel-about-main">
+
+                <h3>The Last September</h3>
+
+                <p>
+                    Welcome to the official community of The Last September.
+                    This is a place for readers to share their thoughts,
+                    discover hidden details, discuss theories, and connect
+                    with other people who love the story.
+                </p>
+
+                <p>
+                    Whether you're here to share a theory or simply enjoy
+                    the conversations, there's always a place for you.
+                </p>
+
+                <div class="about-story-details">
+                    <div>
+                        <span>Author</span>
+                        <strong>Olivia Bennett</strong>
+                    </div>
+
+                    <div>
+                        <span>Genre</span>
+                        <strong>Mystery & Psychological</strong>
+                    </div>
+
+                    <div>
+                        <span>Language</span>
+                        <strong>English</strong>
+                    </div>
+
+                    <div>
+                        <span>Community created</span>
+                        <strong>September 2026</strong>
+                    </div>
                 </div>
 
-                <div class="footer-column">
-                    <h3>ABOUT MYVERSE</h3>
-                    <a href="#">About Us</a>
-                    <a href="#">Our Vision</a>
-                    <a href="#">Contact</a>
-                </div>
+                <div class="channel-about-stats">
 
-                <div class="footer-column">
-                    <h3>HELP & SUPPORT</h3>
-                    <a href="#">Help Center</a>
-                    <a href="#">FAQ</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                </div>
+                    <div>
+                        <strong>1.2K</strong>
+                        <span>Community Members</span>
+                    </div>
 
-            </div>
+                    <div>
+                        <strong>348</strong>
+                        <span>Online Today</span>
+                    </div>
 
-            
-            <div class="footer-social">
-                <h3>CONNECT WITH US</h3>
-            
-                <div class="social-links">
-
-                    <a href="#">
-                        <span class="social-icon">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="3" y="3" width="18" height="18" rx="5"
-                                    stroke="currentColor" stroke-width="2"/>
-                                <circle cx="12" cy="12" r="4"
-                                        stroke="currentColor" stroke-width="2"/>
-                                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
-                            </svg>
-                        </span>
-                        Instagram
-                    </a>
-
-                    <a href="#">
-                        <span class="social-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8Z"
-                                    fill="#E5C7C5"/>
-                                <path d="m9.5 8.5 6 3.5-6 3.5Z" fill="#352B26"/>
-                            </svg>
-                        </span>
-                        YouTube
-                    </a>
-
-                    <a href="#">
-                        <span class="social-icon">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.2l7.3-8.5L1.7 2h6.5l4.5 6.9L18.9 2Z"
-                                    fill="currentColor"/>
-                            </svg>
-                        </span>
-                        X (Twitter)
-                    </a>
-
-                    <a href="#">
-                        <span class="social-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8Z"
-                                    fill="currentColor"/>
-                            </svg>
-                        </span>
-                        Facebook
-                    </a>
+                    <div>
+                        <strong>86</strong>
+                        <span>Discussions</span>
+                    </div>
 
                 </div>
-            </div>
 
-            <div class="footer-bottom">
-                <p>© 2026 MYVERSE. All rights reserved.</p>
-                <span>A universe where every story finds its reader.</span>
-            </div>
 
+            </article>
+
+
+            <article class="channel-about-main">
+                <span class="section-eyebrow">COMMUNITY GUIDELINES</span>
+                <h3>A little kindness goes a long way.</h3>
+
+                <ul>
+                    <li>Respect every reader's opinion.</li>
+                    <li>Use spoiler warnings when discussing major reveals.</li>
+                    <li>Keep discussions friendly and welcoming.</li>
+                    <li>No harassment, hate speech, or personal attacks.</li>
+                    <li>Enjoy the story together!</li>
+                </ul>
+            </article>
+
+        </section>
+
+    </div>
+       
+        </div> <!-- END channel-main-content -->
+
+        </div> <!-- END channel-content-layout -->
+
+
+        <!-- CHANNEL BOTTOM -->
+        <footer class="channel-bottom">
+
+            <span>Made for readers, by readers. ♡ MYVERSE</span>
 
         </footer>
-        
-    <script src="script.js"></script>
 
-</body>
+            
+    </main>
+    <script src="script.js"></script>
+</body>   
 </html>

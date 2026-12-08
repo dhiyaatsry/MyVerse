@@ -1,0 +1,1531 @@
+
+/* =====================================================
+   MYVERSE — CHANNEL DETAIL
+   Palette: Brown • Cream • Pink • Olive
+===================================================== */
+
+body.channel-detail-body {
+    --bg: #e9dfd1;
+    --brown: #352b26;
+    --brown-soft: #49372f;
+    --cream: #f4efe6;
+    --cream-light: #fffaf4;
+    --muted: #75665a;
+    --border: #d9cbb8;
+    --pink: #e8cbd1;
+    --pink-dark: #bd9298;
+    --olive: #a9aa91;
+
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--brown-soft);
+    font-family: 'Poppins', sans-serif;
+}
+
+.channel-detail-body *,
+.channel-detail-body *::before,
+.channel-detail-body *::after {
+    box-sizing: border-box;
+}
+
+.channel-detail-body button,
+.channel-detail-body input,
+.channel-detail-body textarea {
+    font: inherit;
+}
+
+.channel-detail-body button {
+    cursor: pointer;
+}
+
+.channel-page {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+/* =====================================================
+   1. CHANNEL HEADER
+===================================================== */
+
+.channel-detail-body .channel-profile-header {
+    position: relative;
+    padding: 22px max(5%, calc((100% - 1200px) / 2)) 0;
+    background: var(--brown);
+    color: var(--cream);
+}
+
+/* Topbar */
+
+.channel-detail-body .channel-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+.channel-detail-body .channel-back-btn,
+.channel-detail-body .channel-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid rgba(244,239,230,.22);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.channel-detail-body .channel-back-btn:hover,
+.channel-detail-body .channel-menu-btn:hover {
+    background: rgba(244,239,230,.12);
+}
+
+.channel-detail-body .channel-menu-btn {
+    width: 40px;
+    padding: 0;
+    font-size: 20px;
+}
+
+.channel-detail-body .channel-menu-wrapper {
+    position: relative;
+}
+
+.channel-detail-body .channel-dropdown {
+    display: none;
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 215px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--cream);
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.channel-detail-body .channel-dropdown.active,
+.channel-detail-body .channel-dropdown.show {
+    display: block;
+}
+
+.channel-detail-body .channel-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--brown-soft);
+    text-align: left;
+    font-size: 12px;
+}
+
+.channel-detail-body .channel-dropdown button:hover {
+    background: var(--pink);
+}
+
+/* Profile */
+
+.channel-detail-body .channel-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    width: fit-content;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.channel-detail-body .channel-profile-avatar {
+    width: 116px;
+    height: 116px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 3px solid rgba(244,239,230,.3);
+    border-radius: 21px;
+    background: var(--cream);
+}
+
+.channel-detail-body .channel-profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.channel-detail-body .channel-profile-info {
+    min-width: 0;
+}
+
+.channel-detail-body .channel-label {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--pink);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.channel-detail-body .channel-profile-info h1 {
+    margin: 0 0 9px;
+    color: var(--cream);
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.channel-detail-body .channel-profile-author {
+    margin: 0 0 6px;
+    color: #e4d8ca;
+    font-size: 13px;
+}
+
+.channel-detail-body .channel-profile-author strong {
+    color: var(--cream);
+}
+
+.channel-detail-body .channel-followers {
+    margin: 0;
+    color: #cbbbaa;
+    font-size: 12px;
+}
+
+/* Profile actions */
+
+.channel-detail-body .channel-profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 22px;
+}
+
+.channel-detail-body .channel-follow-btn,
+.channel-detail-body .channel-share-btn {
+    min-height: 38px;
+    padding: 9px 21px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.channel-detail-body .channel-follow-btn {
+    border: 1px solid var(--pink);
+    background: var(--pink);
+    color: var(--brown);
+}
+
+.channel-detail-body .channel-follow-btn:hover {
+    background: #f2dce0;
+    transform: translateY(-2px);
+}
+
+.channel-detail-body .channel-share-btn {
+    border: 1px solid rgba(244,239,230,.35);
+    background: transparent;
+    color: var(--cream);
+}
+
+.channel-detail-body .channel-share-btn:hover {
+    background: rgba(244,239,230,.12);
+}
+
+/* =====================================================
+   2. NAVIGATION TABS
+===================================================== */
+
+.channel-detail-body .channel-navigation {
+    border-top: 1px solid rgba(244,239,230,.15);
+}
+
+.channel-detail-body .channel-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.channel-detail-body .channel-tab {
+    position: relative;
+    min-height: 53px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: #cbbbaa;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.channel-detail-body .channel-tab:hover {
+    color: var(--cream);
+}
+
+.channel-detail-body .channel-tab.active {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.channel-detail-body .channel-tab.active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: var(--pink);
+}
+
+/* =====================================================
+   3. MAIN LAYOUT
+===================================================== */
+
+.channel-detail-body .channel-content-layout {
+    display: block;
+    grid-template-columns: minmax(0, 1fr) 305px;
+    gap: 27px;
+    width: min(1180px, calc(100% - 100px));
+    margin: 42px auto 65px;
+    align-items: start;
+}
+
+.channel-detail-body .channel-main-content {
+    min-width: 0;
+}
+
+.channel-detail-body .channel-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.channel-detail-body .channel-section {
+    width: 100%;
+}
+
+/* Section headings */
+
+.channel-detail-body .channel-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.channel-detail-body .section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--pink-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.channel-detail-body .channel-section-heading h2,
+.channel-detail-body .about-main-title {
+    margin: 0;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.channel-detail-body .channel-sort-btn {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   4. SHARED CARD STYLE
+===================================================== */
+
+.channel-detail-body .author-update,
+.channel-detail-body .channel-poll,
+.channel-detail-body .discussion-create,
+.channel-detail-body .discussion-post,
+.channel-detail-body .channel-about-main,
+.channel-detail-body .channel-sidebar-card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--cream);
+    box-shadow: 0 4px 15px rgba(73,55,47,.045);
+}
+
+/* =====================================================
+   5. AUTHOR UPDATE
+===================================================== */
+
+.channel-detail-body .author-update {
+    margin-bottom: 20px;
+    padding: 22px;
+    overflow: hidden;
+}
+
+/* Update header */
+
+.channel-detail-body .update-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.channel-detail-body .update-author {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.channel-detail-body .update-author img {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-detail-body .update-author h3 {
+    margin: 0 0 4px;
+    color: var(--brown-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.channel-detail-body .update-author span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.channel-detail-body .update-more {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* Update content */
+
+.channel-detail-body .update-content p {
+    margin: 0 0 12px;
+    color: var(--brown-soft);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.channel-detail-body .update-image {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    margin-top: 16px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* Reactions */
+
+.channel-detail-body .update-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 17px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+}
+
+.channel-detail-body .update-reactions button,
+.channel-detail-body .discussion-actions button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.channel-detail-body .update-reactions button:hover,
+.channel-detail-body .discussion-actions button:hover {
+    color: var(--pink-dark);
+}
+
+/* Reply */
+
+.channel-detail-body .update-reply {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.channel-detail-body .update-reply img {
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-detail-body .update-reply input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    outline: none;
+    background: var(--cream-light);
+    color: var(--brown-soft);
+    font-size: 11px;
+}
+
+.channel-detail-body .update-reply input:focus {
+    border-color: var(--pink-dark);
+}
+
+.channel-detail-body .update-reply button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 11px;
+}
+
+/* =====================================================
+   6. POLL
+===================================================== */
+
+.channel-detail-body .channel-poll {
+    margin-bottom: 20px;
+    padding: 22px;
+}
+
+.channel-detail-body .poll-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.channel-detail-body .poll-tag {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--pink);
+    color: var(--brown);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.channel-detail-body .poll-time {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.channel-detail-body .channel-poll h3 {
+    margin: 0 0 8px;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.channel-detail-body .poll-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.channel-detail-body .poll-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 17px 0 13px;
+}
+
+.channel-detail-body .poll-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--cream-light);
+    color: var(--brown-soft);
+    text-align: left;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.channel-detail-body .poll-option:hover {
+    border-color: var(--pink-dark);
+    background: #f2e4e5;
+}
+
+.channel-detail-body .poll-option span:last-child {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.channel-detail-body .poll-total {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =====================================================
+   7. DISCUSSION
+===================================================== */
+
+.channel-detail-body .discussion-create {
+    margin-bottom: 18px;
+    padding: 20px;
+}
+
+.channel-detail-body .discussion-create h3 {
+    margin: 0 0 13px;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.channel-detail-body .discussion-create textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 13px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--cream-light);
+    color: var(--brown-soft);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.channel-detail-body .discussion-create textarea:focus {
+    border-color: var(--pink-dark);
+}
+
+.channel-detail-body .discussion-create button {
+    display: block;
+    margin: 12px 0 0 auto;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 11px;
+    transition: .2s ease;
+}
+
+.channel-detail-body .discussion-create button:hover {
+    background: var(--brown-soft);
+}
+
+/* Discussion posts */
+
+.channel-detail-body .discussion-post {
+    margin-bottom: 15px;
+    padding: 21px;
+}
+
+.channel-detail-body .discussion-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.channel-detail-body .discussion-user img {
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-detail-body .discussion-user h3 {
+    margin: 0 0 4px;
+    color: var(--brown-soft);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.channel-detail-body .discussion-user span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.channel-detail-body .discussion-content p {
+    margin: 0 0 12px;
+    color: var(--brown-soft);
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.channel-detail-body .discussion-topic {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eee5d9;
+    color: var(--pink-dark);
+    font-size: 10px;
+}
+
+.channel-detail-body .discussion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* =====================================================
+   8. ABOUT TAB
+===================================================== */
+
+.channel-detail-body .about-main-title {
+    margin-bottom: 20px;
+}
+
+.channel-detail-body .channel-about-main {
+    margin-bottom: 17px;
+    padding: 23px;
+}
+
+.channel-detail-body .channel-about-main h3 {
+    margin: 0 0 12px;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.channel-detail-body .channel-about-main p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.channel-detail-body .about-story-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 19px;
+    border-top: 1px solid var(--border);
+}
+
+.channel-detail-body .about-story-details div,
+.channel-detail-body .channel-about-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.channel-detail-body .about-story-details span,
+.channel-detail-body .channel-about-details span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.channel-detail-body .about-story-details strong,
+.channel-detail-body .channel-about-details strong {
+    color: var(--brown-soft);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.channel-detail-body .channel-about-main ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.channel-detail-body .channel-about-main li::marker {
+    color: var(--pink-dark);
+}
+
+/* =====================================================
+   9. RIGHT SIDEBAR
+===================================================== */
+
+.channel-detail-body .channel-sidebar-card {
+    padding: 21px;
+}
+
+.channel-detail-body .channel-sidebar-card h2 {
+    margin: 0 0 15px;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.channel-detail-body .channel-sidebar-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.85;
+}
+
+/* Stats */
+
+.channel-detail-body .channel-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 17px 0;
+}
+
+.channel-detail-body .channel-stats > div {
+    padding: 13px 9px;
+    border-radius: 10px;
+    background: #eee5d9;
+    text-align: center;
+}
+
+.channel-detail-body .channel-stats > div:last-child {
+    grid-column: 1 / -1;
+}
+
+.channel-detail-body .channel-stats strong {
+    display: block;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.channel-detail-body .channel-stats span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Member avatars */
+
+.channel-detail-body .channel-members {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.channel-detail-body .channel-members img {
+    width: 30px;
+    height: 30px;
+    margin-right: -7px;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-detail-body .channel-members span {
+    margin-left: 16px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Sidebar about details */
+
+.channel-detail-body .channel-about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+/* Guidelines */
+
+.channel-detail-body .channel-guidelines {
+    background: #f0e8dc;
+}
+
+.channel-detail-body .channel-guidelines ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.channel-detail-body .channel-guidelines li::marker {
+    color: var(--pink-dark);
+}
+
+/* =====================================================
+   10. FOOTER
+===================================================== */
+
+.channel-detail-body .channel-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px max(5%, calc((100% - 1200px) / 2));
+    background: var(--brown);
+    color: #cbbbaa;
+    font-size: 11px;
+}
+
+.channel-detail-body .channel-bottom a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+.channel-detail-body .channel-bottom a:hover {
+    color: var(--cream);
+}
+
+/* =====================================================
+   11. TAB VISIBILITY
+===================================================== */
+
+.channel-detail-body .channel-tab-content {
+    display: none;
+}
+
+.channel-detail-body .channel-tab-content.active {
+    display: block;
+}
+
+/* =====================================================
+   12. TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+    .channel-detail-body .channel-content-layout {
+        grid-template-columns: minmax(0, 1fr) 255px;
+        gap: 17px;
+        width: 94%;
+    }
+
+    .channel-detail-body .channel-profile-header {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+
+    .channel-detail-body .channel-sidebar-card {
+        padding: 17px;
+    }
+}
+
+/* =====================================================
+   13. MOBILE
+===================================================== */
+
+@media (max-width: 680px) {
+    .channel-detail-body .channel-profile-header {
+        padding: 16px 17px 0;
+    }
+
+    .channel-detail-body .channel-topbar {
+        margin-bottom: 25px;
+    }
+
+    .channel-detail-body .channel-profile-link {
+        align-items: flex-start;
+        gap: 13px;
+        width: 100%;
+    }
+
+    .channel-detail-body .channel-profile-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 15px;
+    }
+
+    .channel-detail-body .channel-profile-info {
+        flex: 1;
+    }
+
+    .channel-detail-body .channel-label {
+        margin-bottom: 7px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .channel-detail-body .channel-profile-info h1 {
+        font-size: 23px;
+    }
+
+    .channel-detail-body .channel-profile-author {
+        font-size: 11px;
+    }
+
+    .channel-detail-body .channel-followers {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .channel-detail-body .channel-profile-actions {
+        margin: 19px 0 16px;
+    }
+
+    .channel-detail-body .channel-follow-btn,
+    .channel-detail-body .channel-share-btn {
+        min-height: 35px;
+        padding: 8px 16px;
+        font-size: 11px;
+    }
+
+    .channel-detail-body .channel-nav-left {
+        gap: 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .channel-detail-body .channel-nav-left::-webkit-scrollbar {
+        display: none;
+    }
+
+    .channel-detail-body .channel-tab {
+        min-height: 48px;
+        flex-shrink: 0;
+        font-size: 12px;
+    }
+
+    .channel-detail-body .channel-content-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 21px;
+        width: calc(100% - 28px);
+        margin: 23px auto 38px;
+    }
+
+    .channel-detail-body .channel-main-content,
+    .channel-detail-body .channel-sidebar {
+        width: 100%;
+    }
+
+    .channel-detail-body .channel-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .channel-detail-body .channel-section-heading h2,
+    .channel-detail-body .about-main-title {
+        font-size: 23px;
+    }
+
+    .channel-detail-body .author-update,
+    .channel-detail-body .channel-poll,
+    .channel-detail-body .discussion-create,
+    .channel-detail-body .discussion-post,
+    .channel-detail-body .channel-about-main {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .channel-detail-body .update-content p {
+        font-size: 12px;
+    }
+
+    .channel-detail-body .update-image {
+        max-height: 280px;
+    }
+
+    .channel-detail-body .update-reactions,
+    .channel-detail-body .discussion-actions {
+        gap: 13px;
+    }
+
+    .channel-detail-body .update-reactions button,
+    .channel-detail-body .discussion-actions button {
+        font-size: 10px;
+    }
+
+    .channel-detail-body .channel-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 15px;
+    }
+}
+
+/* =====================================================
+   14. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+    .channel-detail-body .channel-profile-avatar {
+        width: 65px;
+        height: 65px;
+    }
+
+    .channel-detail-body .channel-profile-info h1 {
+        font-size: 20px;
+    }
+
+    .channel-detail-body .channel-profile-meta {
+        font-size: 9px;
+    }
+
+    .channel-detail-body .channel-content-layout {
+        width: calc(100% - 22px);
+    }
+
+    .channel-detail-body .channel-nav-left {
+        gap: 19px;
+    }
+}
+
+
+/* =====================================================
+   MYVERSE CHANNEL — FINAL LAYOUT FIX
+===================================================== */
+
+/* Remove possible global main/container restrictions */
+.channel-detail-body .channel-page {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full-width header background */
+.channel-detail-body .channel-profile-header {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Full-width footer background */
+.channel-detail-body .channel-bottom {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Desktop alignment */
+@media (min-width: 1100px) {
+    .channel-detail-body .channel-profile-header {
+        padding-left: max(50px, calc((100% - 1200px) / 2));
+        padding-right: max(50px, calc((100% - 1200px) / 2));
+    }
+
+    .channel-detail-body .channel-bottom {
+        padding-left: max(50px, calc((100% - 1200px) / 2));
+        padding-right: max(50px, calc((100% - 1200px) / 2));
+    }
+}
+
+/* About statistics */
+.channel-detail-body .channel-about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.channel-detail-body .channel-about-stats > div {
+    padding: 17px 12px;
+    border-radius: 12px;
+    background: #eee5d9;
+    text-align: center;
+}
+
+.channel-detail-body .channel-about-stats strong {
+    display: block;
+    color: var(--brown-soft);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.channel-detail-body .channel-about-stats span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 680px) {
+    .channel-detail-body .channel-about-stats {
+        gap: 8px;
+    }
+
+    .channel-detail-body .channel-about-stats > div {
+        padding: 13px 7px;
+    }
+
+    .channel-detail-body .channel-about-stats strong {
+        font-size: 21px;
+    }
+
+    .channel-detail-body .channel-about-stats span {
+        font-size: 9px;
+    }
+}
+.channel-detail-body .channel-page > .channel-bottom {
+    display: flex;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px max(5%, calc((100% - 1200px) / 2));
+    background-color: #352b26 !important;
+    color: #cbbbaa;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+/* =================================
+   CHANNEL DETAIL — SEARCH
+================================= */
+
+.channel-search-panel {
+    display: none;
+    padding: 20px 24px;
+    background: #f4efe6;
+    border-bottom: 1px solid #d9cbb8;
+}
+
+.channel-search-panel.active {
+    display: block;
+}
+
+.channel-search-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.channel-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #d9cbb8;
+    border-radius: 25px;
+    background: #fffaf4;
+    color: #49372f;
+    font: inherit;
+    outline: none;
+}
+
+.channel-search-input:focus {
+    border-color: #b98b98;
+}
+
+.channel-search-close {
+    border: none;
+    background: transparent;
+    color: #75665a;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.channel-search-status {
+    max-width: 850px;
+    margin: 10px auto 0;
+    color: #75665a;
+    font-size: 12px;
+}
+
+.channel-search-empty {
+    display: none;
+    padding: 25px;
+    text-align: center;
+    color: #75665a;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .channel-search-panel {
+        padding: 15px;
+    }
+}
+/* =================================
+   CHANNEL POST SORT DROPDOWN
+================================= */
+
+.channel-detail-body .channel-sort-btn {
+    min-width: 115px;
+    padding: 10px 34px 10px 14px;
+    border: 1px solid #d9cbb8;
+    border-radius: 12px;
+    background: #f4efe6;
+    color: #49372f;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: .2s ease;
+}
+
+.channel-detail-body .channel-sort-btn:hover,
+.channel-detail-body .channel-sort-btn:focus {
+    border-color: #bd9298;
+    background: #ead5d8;
+}
+
+.channel-detail-body .channel-sort-btn option {
+    background: #f4efe6;
+    color: #49372f;
+}
+/* =================================
+   POST INTERACTIONS
+================================= */
+
+.channel-detail-body .update-reactions button.liked,
+.channel-detail-body .discussion-actions button.liked {
+    color: #bd9298;
+    font-weight: 700;
+}
+
+.channel-detail-body .post-comments {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    background: #f4efe6;
+    border: 1px solid #e2d5c8;
+    border-radius: 14px;
+}
+
+.channel-detail-body .post-comments.active {
+    display: block;
+}
+
+.channel-detail-body .post-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.channel-detail-body .post-comment-item {
+    padding: 10px 12px;
+    background: #fffaf4;
+    border-radius: 10px;
+}
+
+.channel-detail-body .post-comment-item strong {
+    color: #49372f;
+    font-size: 13px;
+}
+
+.channel-detail-body .post-comment-item p {
+    margin: 5px 0 0;
+    color: #75665a;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.channel-detail-body .post-comment-composer,
+.channel-detail-body .update-reply {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.channel-detail-body .post-comment-composer input,
+.channel-detail-body .update-reply input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #d9cbb8;
+    border-radius: 20px;
+    background: #fffaf4;
+    color: #49372f;
+    outline: none;
+    font-family: inherit;
+}
+
+.channel-detail-body .post-comment-composer input:focus,
+.channel-detail-body .update-reply input:focus {
+    border-color: #bd9298;
+}
+
+.channel-detail-body .post-comment-composer button,
+.channel-detail-body .update-reply button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 20px;
+    background: #bd9298;
+    color: #fffaf4;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.channel-detail-body .post-comment-composer button:hover,
+.channel-detail-body .update-reply button:hover {
+    background: #9c6875;
+}
+/* =================================
+   CHANNEL POLL — INTERACTION
+================================= */
+
+.channel-detail-body .poll-option {
+    transition: .25s ease;
+    cursor: pointer;
+}
+
+.channel-detail-body .poll-option:hover:not(:disabled) {
+    background: #ead5d8;
+    border-color: #bd9298;
+    transform: translateX(3px);
+}
+
+.channel-detail-body .poll-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.channel-detail-body .poll-option.selected {
+    background: #ead5d8;
+    border: 1px solid #bd9298;
+    color: #49372f;
+}
+
+.channel-detail-body .poll-option.poll-voted {
+    position: relative;
+}
+
+/* COMMENT AUTHOR */
+
+.comment-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comment-avatar {
+    .comment-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    border: 2px solid #e8cbd1;
+}
+}
+
+.comment-username {
+    display: block;
+    color: #49372f;
+    font-size: 13px;
+}
+
+.comment-time {
+    display: block;
+    color: #8b7a6d;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.comment-actions button {
+    border: none;
+    background: transparent;
+    color: #75665a;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.comment-actions button:hover {
+    color: #bd9298;
+}
+
+.comment-like-btn.liked {
+    color: #bd9298;
+    font-weight: 700;
+}
+
+.comment-replies .post-comment {
+    padding: 12px;
+    background: #fffaf4;
+    border-radius: 12px;
+}
+
+.comment-replies .comment-content {
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.comment-replies .comment-actions {
+    margin-left: 0;
+}
+
+.comment-reply-composer {
+    margin: 12px 0 0 55px;
+    display: flex;
+    gap: 8px;
+}
+
+.comment-reply-composer textarea {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #d9cbb8;
+    border-radius: 10px;
+    background: #fffaf4;
+    color: #49372f;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.comment-reply-composer button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #bd9298;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .comment-reply-composer {
+        margin-left: 0;
+    }
+}
