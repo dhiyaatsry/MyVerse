@@ -1,7 +1,9 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const $ = (id) => document.getElementById(id);
+    const supabaseClient = window.supabaseClient;
+    let currentUser = null;
 
     const DEFAULT_AVATAR =
         "https://placehold.co/150x150?text=You";
@@ -60,6 +62,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // PROFILE DISPLAY
 
+async function loadProfileFromSupabase() {
+    if (!supabaseClient) {
+        alert("Supabase connection is unavailable.");
+        return;
+    }
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        alert("Please log in to view your profile.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = user;
+
+    const { data, error } = await supabaseClient
+        .from("reader_profiles")
+        .select("username, display_name, bio, avatar_url")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Profile loading error:", error);
+        alert("Unable to load your profile.");
+        return;
+    }
+
+    if (!data) {
+        alert("Your Reader Profile has not been created yet.");
+        return;
+    }
+
+    profile.name = data.display_name || "New Reader";
+    profile.username = data.username || "";
+    profile.bio = data.bio || "";
+    
+    if (data.avatar_url) {
+        profile.avatar = data.avatar_url;
+    }
+
+    renderProfile();
+}
+
+
     function renderProfile() {
         $("fullName").textContent = profile.name;
         $("username").textContent = "@" + profile.username;
@@ -89,21 +137,47 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    $("saveProfileBtn").addEventListener("click", async function () {
-        const name = $("editName").value.trim();
-        const username = $("editUsername").value
-            .trim()
-            .replace(/^@/, "")
-            .replace(/\s/g, "");
+   
+$("saveProfileBtn").addEventListener("click", async function () {
+    const name = $("editName").value.trim();
 
-        if (!name || !username) {
-            alert("Nama lengkap dan username wajib diisi.");
-            return;
-        }
+    const username = $("editUsername").value
+        .trim()
+        .replace(/^@/, "")
+        .replace(/\s/g, "")
+        .toLowerCase();
+
+    const bio = $("editBio").value.trim();
+
+    if (!name || !username) {
+        alert("Nama lengkap dan username wajib diisi.");
+        return;
+    }
+
+    if (!currentUser) {
+        alert("Please log in first.");
+        return;
+    }
+
+    const saveButton = $("saveProfileBtn");
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+        const { error } = await supabaseClient
+            .from("reader_profiles")
+            .update({
+                display_name: name,
+                username: username,
+                bio: bio
+            })
+            .eq("user_id", currentUser.id);
+
+        if (error) throw error;
 
         profile.name = name;
         profile.username = username;
-        profile.bio = $("editBio").value.trim();
+        profile.bio = bio;
 
         const avatarFile = $("editAvatar").files[0];
 
@@ -120,11 +194,28 @@ document.addEventListener("DOMContentLoaded", function () {
             renderProfile();
             $("editAvatar").value = "";
             $("editModal").classList.remove("active");
+
+            alert("Profile updated successfully!");
         }
-    });
+
+    } catch (error) {
+        console.error("Profile update error:", error);
+
+        if (error.code === "23505") {
+            alert("Username sudah digunakan. Silakan pilih username lain.");
+        } else {
+            alert("Gagal menyimpan profil: " + error.message);
+        }
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
+    }
+});
+
 
     //
-document.addEventListener("DOMContentLoaded", function () {
+{
     const commentHistory = document.getElementById("commentHistory");
 
     const comments = JSON.parse(
@@ -156,7 +247,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </a>
         </div>
     `).join("");
-});
+}
 
 
     // DISPLAY POSTS
@@ -337,7 +428,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // INITIAL DISPLAY
 
-    renderProfile();
+    await loadProfileFromSupabase();
+
     renderPosts();
     renderStories();
 
