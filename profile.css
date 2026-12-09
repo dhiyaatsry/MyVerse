@@ -57,12 +57,16 @@ body {
 }
 
 .profile-cover {
-    height: 190px;
+    width: 100%;
+    height: 220px;
     position: relative;
+    z-index: 1;
+    display: block;
     background:
         linear-gradient(120deg, #49372f, #a77f80, #75665a);
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* EDIT COVER */
@@ -90,9 +94,14 @@ body {
     align-items: flex-start;
     gap: 25px;
     padding: 0 35px 30px;
+    position: relative;
+    z-index: 2;
+    background: #f4efe6;
 }
 
 .profile-avatar {
+    position: relative;
+z-index: 3;
     width: 145px;
     height: 145px;
     border-radius: 50%;
@@ -438,11 +447,16 @@ body {
     }
 
     .profile-main {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 0 20px 25px;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 0 20px 25px;
+    position: relative;
+    z-index: 2;
+    background: #f4efe6;
+}
 
     .profile-information {
         padding-top: 0;
@@ -454,9 +468,12 @@ body {
     }
 
     .profile-avatar {
-        width: 120px;
-        height: 120px;
-    }
+    width: 120px;
+    height: 120px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 3;
+}
 
     .post-grid {
         grid-template-columns: repeat(2, 1fr);
