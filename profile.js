@@ -214,8 +214,8 @@ $("saveProfileBtn").addEventListener("click", async function () {
 });
 
 
-    //
-{
+// COMMENT HISTORY
+(() => {
     const commentHistory = document.getElementById("commentHistory");
 
     const comments = JSON.parse(
@@ -247,7 +247,7 @@ $("saveProfileBtn").addEventListener("click", async function () {
             </a>
         </div>
     `).join("");
-}
+})();
 
 
     // DISPLAY POSTS
