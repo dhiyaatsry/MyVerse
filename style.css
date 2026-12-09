@@ -5099,4 +5099,24 @@ body.modal-open {
 .discover-channel-item:focus-visible {
     outline: 2px solid #a9aa91;
     outline-offset: 4px;
+}/* SIDEBAR QUICK FIX */
+.sidebar {
+    pointer-events: auto !important;
+}
+
+.sidebar-overlay {
+    pointer-events: none;
+}
+
+.sidebar.active {
+    pointer-events: auto !important;
+}
+
+.sidebar-menu,
+.sidebar-menu a,
+.sidebar-link {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 1002;
+    cursor: pointer;
 }
