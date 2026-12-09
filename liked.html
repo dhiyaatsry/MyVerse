@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liked Stories - MYVERSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="community-page">
+        <section class="community-hero">
+            <h1>Liked Stories.</h1>
+            <p>Stories and chapters you've fallen in love with.</p>
+        </section>
+
+        <section class="my-channels">
+            <div class="section-heading">
+                <h2>Your Liked Episodes</h2>
+            </div>
+
+            <div class="channel-list" id="likedList">
+                <p>Loading your liked stories...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="stories.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        const likedList = document.getElementById("likedList");
+
+        const likedEpisodes = JSON.parse(
+            localStorage.getItem("MYVERSELikedEpisodes") || "[]"
+        );
+
+        const stories = getMYVERSEStories();
+
+        if (likedEpisodes.length === 0) {
+            likedList.innerHTML = "<p>You haven't liked any episodes yet.</p>";
+        } else {
+            const likedItems = likedEpisodes.map(item => {
+                const story = stories.find(s => s.id === item.storyId);
+                const episode = story?.episodes?.find(e => e.id === item.episodeId);
+
+                if (!story || !episode) return "";
+
+                return `
+                    <div class="channel-card">
+                        <h3>${story.title}</h3>
+                        <p>${episode.title}</p>
+                        <a href="read.html?story=${story.id}&episode=${episode.id}">
+                            Read Episode
+                        </a>
+                    </div>
+                `;
+            }).filter(Boolean);
+
+            likedList.innerHTML = likedItems.length
+                ? likedItems.join("")
+                : "<p>Your liked episodes could not be found.</p>";
+        }
+    </script>
+
+</body>
+</html>

@@ -517,6 +517,11 @@ let currentSlide = 0;
 let slides = [];
 let comments = [];
 let likeCount = 0;
+
+const likedEpisodes = JSON.parse(
+    localStorage.getItem("MYVERSELikedEpisodes") || "[]"
+);
+
 let liked = false;
 let bookmarked = false;
 
@@ -552,6 +557,9 @@ if (!story || !episode) {
             : [];
 
     likeCount = Number(episode.likes || 0);
+    liked = likedEpisodes.some(item =>
+    item.storyId === story.id && item.episodeId === episode.id
+);
 
     const storageKey = "MYVERSEComments_" + story.id + "_" + episode.id;
     comments = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -748,10 +756,29 @@ if (!story || !episode) {
     }
 
     document.getElementById("likeButton").addEventListener("click", () => {
-        liked = !liked;
-        likeCount = Math.max(0, likeCount + (liked ? 1 : -1));
-        updateLikes();
-    });
+    liked = !liked;
+    likeCount = Math.max(0, likeCount + (liked ? 1 : -1));
+
+    const existingIndex = likedEpisodes.findIndex(item =>
+        item.storyId === story.id && item.episodeId === episode.id
+    );
+
+    if (liked && existingIndex === -1) {
+        likedEpisodes.push({
+            storyId: story.id,
+            episodeId: episode.id
+        });
+    } else if (!liked && existingIndex !== -1) {
+        likedEpisodes.splice(existingIndex, 1);
+    }
+
+    localStorage.setItem(
+        "MYVERSELikedEpisodes",
+        JSON.stringify(likedEpisodes)
+    );
+
+    updateLikes();
+});
 
     document.getElementById("bookmarkButton").addEventListener("click", event => {
         bookmarked = !bookmarked;
