@@ -61,6 +61,29 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // PROFILE DISPLAY
+    // PROFILE COVER
+async function loadProfileCover(coverPath) {
+    const cover = $("profileCover");
+
+    if (!cover) return;
+
+    if (!coverPath) {
+        cover.style.backgroundImage = "";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .storage
+        .from("profile-covers")
+        .createSignedUrl(coverPath, 3600);
+
+    if (error) {
+        console.error("Cover loading error:", error);
+        return;
+    }
+
+    cover.style.backgroundImage = `url("${data.signedUrl}")`;
+}
 
 async function loadProfileFromSupabase() {
     if (!supabaseClient) {
@@ -81,7 +104,7 @@ async function loadProfileFromSupabase() {
 
     const { data, error } = await supabaseClient
         .from("reader_profiles")
-        .select("username, display_name, bio, avatar_url")
+        .select("username, display_name, bio, avatar_url, cover_url")
         .eq("user_id", user.id)
         .maybeSingle();
 
@@ -101,10 +124,12 @@ async function loadProfileFromSupabase() {
     profile.bio = data.bio || "";
     
     if (data.avatar_url) {
-        profile.avatar = data.avatar_url;
-    }
+    profile.avatar = data.avatar_url;
+}
 
-    renderProfile();
+await loadProfileCover(data.cover_url);
+
+renderProfile();
 }
 
 
@@ -116,7 +141,59 @@ async function loadProfileFromSupabase() {
 
         $("postCount").textContent = posts.length;
     }
+// UPLOAD PROFILE COVER
+$("editCover").addEventListener("change", async function () {
+    const file = this.files[0];
 
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Pilih file gambar untuk cover.");
+        this.value = "";
+        return;
+    }
+
+    if (!currentUser) {
+        alert("Please log in first.");
+        this.value = "";
+        return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const filePath = `${currentUser.id}/cover.${extension}`;
+
+    try {
+        const { error: uploadError } = await supabaseClient
+            .storage
+            .from("profile-covers")
+            .upload(filePath, file, {
+                upsert: true,
+                contentType: file.type
+            });
+
+        if (uploadError) throw uploadError;
+
+        const { error: updateError } = await supabaseClient
+            .from("reader_profiles")
+            .update({
+                cover_url: filePath
+            })
+            .eq("user_id", currentUser.id);
+
+        if (updateError) throw updateError;
+
+        await loadProfileCover(filePath);
+
+        alert("Cover photo updated successfully!");
+
+    } catch (error) {
+        console.error("Cover upload error:", error);
+        alert("Gagal mengunggah cover: " + error.message);
+
+    } finally {
+        this.value = "";
+    }
+});
     // EDIT PROFILE
 
     $("editProfileBtn").addEventListener("click", function () {

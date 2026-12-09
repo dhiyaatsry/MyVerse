@@ -130,8 +130,20 @@
 <main class="profile-container">
 
     <section class="profile-card">
-        <div class="profile-cover"></div>
+       <div class="profile-cover" id="profileCover">
 
+    <label for="editCover" class="cover-edit-btn">
+        ✎ Edit Cover
+    </label>
+
+    <input
+        type="file"
+        id="editCover"
+        accept="image/*"
+        hidden
+    >
+
+</div>
         <div class="profile-main">
             <img id="profileAvatar"
                  class="profile-avatar"

@@ -58,8 +58,31 @@ body {
 
 .profile-cover {
     height: 190px;
+    position: relative;
     background:
         linear-gradient(120deg, #49372f, #a77f80, #75665a);
+    background-size: cover;
+    background-position: center;
+}
+
+/* EDIT COVER */
+
+.cover-edit-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    padding: 9px 15px;
+    background: rgba(244, 239, 230, 0.92);
+    color: #49372f;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cover-edit-btn:hover {
+    background: #49372f;
+    color: #f4efe6;
 }
 
 .profile-main {
