@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recently Read - MYVERSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="community-page">
+        <section class="community-hero">
+            <h1>Recently Read.</h1>
+            <p>Every story leaves a little something behind.</p>
+        </section>
+
+        <section class="my-channels">
+            <div class="section-heading">
+                <h2>Your Reading History</h2>
+            </div>
+
+            <div class="channel-list" id="recentList">
+                <p>Loading your reading history...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="stories.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        const recentList = document.getElementById("recentList");
+
+        const recentEpisodes = JSON.parse(
+            localStorage.getItem("MYVERSERecentlyRead") || "[]"
+        );
+
+        const stories = getMYVERSEStories();
+
+        if (recentEpisodes.length === 0) {
+            recentList.innerHTML = "<p>You haven't read any episodes yet.</p>";
+        } else {
+            const recentItems = recentEpisodes.map(item => {
+                const story = stories.find(s => s.id === item.storyId);
+                const episode = story?.episodes?.find(e => e.id === item.episodeId);
+
+                if (!story || !episode) return "";
+
+                return `
+                    <div class="channel-card">
+                        <h3>${story.title}</h3>
+                        <p>${episode.title}</p>
+                        <a href="read.html?story=${story.id}&episode=${episode.id}">
+                            Continue Reading
+                        </a>
+                    </div>
+                `;
+            }).filter(Boolean);
+
+            recentList.innerHTML = recentItems.length
+                ? recentItems.join("")
+                : "<p>Your reading history could not be found.</p>";
+        }
+    </script>
+
+</body>
+</html>
+

@@ -531,6 +531,26 @@ const stories = typeof getMYVERSEStories === "function"
 
 const story = stories.find(item => item.id === storyId);
 const episode = story?.episodes?.find(item => item.id === episodeId);
+// SAVE RECENTLY READ
+if (story && episode) {
+    let recentEpisodes = JSON.parse(
+        localStorage.getItem("MYVERSERecentlyRead") || "[]"
+    );
+
+    recentEpisodes = recentEpisodes.filter(item =>
+        item.storyId !== story.id || item.episodeId !== episode.id
+    );
+
+    recentEpisodes.unshift({
+        storyId: story.id,
+        episodeId: episode.id
+    });
+
+    localStorage.setItem(
+        "MYVERSERecentlyRead",
+        JSON.stringify(recentEpisodes)
+    );
+}
 
 function showError(message) {
     slideContent.textContent = message;
